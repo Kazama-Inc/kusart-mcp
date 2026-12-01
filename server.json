@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.kazama-inc/kusart",
+  "title": "KusArt AI Anime Image, OC & Video MCP Server",
+  "description": "Remote Streamable HTTP MCP server for anime image generation, OC creation, style pickers, inpainting, upscaling, and image-to-video with OAuth 2.1 or API key.",
+  "version": "1.0.0",
+  "websiteUrl": "https://kusart.com/mcp",
+  "repository": {
+    "url": "https://github.com/Kazama-Inc/kusart-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.kusa.pics/api/go/mcp"
+    }
+  ]
+}
