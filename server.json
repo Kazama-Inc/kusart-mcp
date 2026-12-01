@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.kazama-inc/kusart",
+  "name": "io.github.Kazama-Inc/kusart",
   "title": "KusArt AI Anime Image, OC & Video MCP Server",
   "description": "Remote MCP server for anime art, OCs, style pickers, inpainting, upscaling & anime video.",
   "version": "1.0.0",
