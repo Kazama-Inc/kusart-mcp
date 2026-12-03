@@ -1,8 +1,8 @@
 <div align="center">
 
-# KusArt MCP Server
+# Kusart MCP Server
 
-**Servidor remoto oficial Model Context Protocol (MCP) da [KusArt](https://kusart.com)**
+**Servidor remoto oficial Model Context Protocol (MCP) da [Kusart](https://kusart.com)**
 
 Gere ilustrações anime, personagens originais (OCs), figurinhas, retoques localizados (inpainting), ampliações 4× e vídeos anime com IA diretamente no **Claude**, **ChatGPT / Codex**, **Gemini**, **DeepSeek**, **Grok**, **Cursor**, **VS Code** e **Windsurf** — sem GPU local nem instalação de modelos.
 
@@ -36,12 +36,12 @@ Gere ilustrações anime, personagens originais (OCs), figurinhas, retoques loca
 
 ## 1. Recursos principais e catálogo de modelos
 
-O KusArt MCP oferece um pipeline completo de criação anime e ilustração:
+O Kusart MCP oferece um pipeline completo de criação anime e ilustração:
 
 - **Geração anime e ilustração (9 modelos):** Centenas de estilos (`Kusa-Anima` 303 estilos, `Kusa-XL` 159 estilos), LoRAs pessoais e em destaque, alta estética (`Niji Journey v7`), mistura ponderada de estilos (`Kusa-Easy`), acabamento pictórico (`Kusa-Krea2`), texto nítido para pôsteres e UI (`GPT Image`) e edição rápida/topo de linha (`Nano Banana` / `Nano Banana Pro` / `Kusa-Mix`).
 - **Vídeo IA e animação de personagens (4 modelos):** Vídeos anime com áudio (`Seedance 2.0`, `MiniMax H3`), dança e movimento em 720p/1080p (`Kusa-Dance`) e controle de primeiro e último quadro (`Kusa-Unlimited`).
 - **Edição de OC, figurinhas, inpainting e ampliação 4× (4 modelos):** Altere roupas, pose, expressão ou cenário mantendo a identidade (`OC Editor`), crie figurinhas com 1–3 emojis (`Emoji Workshop`), repinte áreas com pincel (`Inpaint`) ou amplie até 4× para impressão (`Upscale`).
-- **Seletores visuais interativos no chat:** Galerias de estilos, seletor de LoRA, templates de vídeo/dança, sua galeria pessoal KusArt, pincel de máscara inpaint e comparação lado a lado.
+- **Seletores visuais interativos no chat:** Galerias de estilos, seletor de LoRA, templates de vídeo/dança, sua galeria pessoal Kusart, pincel de máscara inpaint e comparação lado a lado.
 - **Orçamento gratuito antes de gastar:** `prepare_task` resolve parâmetros e informa o custo exato antes que `create_task` cobre créditos.
 
 ### Catálogo de modelos ativos (17 modelos)
@@ -72,7 +72,7 @@ Consulte `list_models` ou [kusart.com/api-for-business/models](https://kusart.co
 
 ## 2. Autenticação e como obter uma API Key
 
-| Item | Método A: Login OAuth 2.1 (Recomendado) | Método B: API Key KusArt (`X-API-Key`) |
+| Item | Método A: Login OAuth 2.1 (Recomendado) | Método B: API Key Kusart (`X-API-Key`) |
 | --- | --- | --- |
 | **Configuração** | Colar URL → login no navegador (PKCE + DCR) | Enviar cabeçalho `X-API-Key: <SUA_API_KEY>` |
 | **Ideal para** | Claude, Cursor, Codex, Gemini CLI | Grok API, clientes DeepSeek, scripts, CI e automação |
@@ -80,9 +80,9 @@ Consulte `list_models` ou [kusart.com/api-for-business/models](https://kusart.co
 | **Controle de gastos** | Limites por tarefa e diários em [Connected Apps](https://kusart.com/account/connected-apps) | Crie, revogue ou rotacione chaves em [API Keys](https://kusart.com/api-for-business/keys) |
 | **Recursos pessoais** | Libera `pick_my_image`, LoRAs pessoais, `kusa-dance`, `enhance_prompt` grátis | Modelos e LoRAs públicos (`enhance_prompt`: 1 crédito; `pick_my_image`/`kusa-dance`: só OAuth) |
 
-### Como gerar sua API Key KusArt (5 passos)
+### Como gerar sua API Key Kusart (5 passos)
 
-1. **Entre na KusArt:** Acesse [https://kusart.com](https://kusart.com) e faça login (ou crie uma conta grátis).
+1. **Entre na Kusart:** Acesse [https://kusart.com](https://kusart.com) e faça login (ou crie uma conta grátis).
 2. **Abra o painel de API Keys:** Acesse **[https://kusart.com/api-for-business/keys](https://kusart.com/api-for-business/keys)**.
 3. **Crie uma chave:** Clique em **Create API Key**, escolha um nome (ex.: `mcp-gemini`) e confirme.
 4. **Copie na hora:** Por segurança, a chave completa aparece **apenas uma vez**. Salve em uma variável de ambiente:
@@ -115,7 +115,7 @@ Clique em qualquer painel abaixo para expandir a configuração pronta para copi
 # OAuth 2.1 (recomendado, sem API key)
 claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp
 
-# Ou com API key KusArt
+# Ou com API key Kusart
 claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp \
   --header "X-API-Key: ${KUSART_API_KEY}"
 ```
@@ -139,7 +139,7 @@ http_headers = { "X-API-Key" = "YOUR_KUSART_API_KEY" }
 ```json
 {
   "model": "gpt-5",
-  "input": "Liste os modelos anime da KusArt e faça a cotação de uma ilustração 1:1 no Kusa-Anima.",
+  "input": "Liste os modelos anime da Kusart e faça a cotação de uma ilustração 1:1 no Kusa-Anima.",
   "tools": [
     {
       "type": "mcp",
@@ -217,7 +217,7 @@ claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp --header
 ```json
 {
   "model": "grok-4",
-  "input": "Use o KusArt MCP para listar os estilos de kusa-anima.",
+  "input": "Use o Kusart MCP para listar os estilos de kusa-anima.",
   "tools": [
     {
       "type": "mcp",
@@ -319,10 +319,10 @@ Pedido em linguagem natural
 ```
 
 1. **Ilustração + seletor de estilo:** *"Abra a galeria aquarela no Kusa-Anima, faça a cotação de uma sacerdotisa de cabelos prateados na chuva e gere após minha confirmação."*
-2. **Comparação lado a lado:** *"Compare 3 modelos KusArt para um pôster de café cyberpunk e mostre o custo total primeiro."*
-3. **Vídeo de dança 1080p:** *"Escolha meu personagem mais recente na KusArt, mostre modelos de dança e anime em 1080p."*
+2. **Comparação lado a lado:** *"Compare 3 modelos Kusart para um pôster de café cyberpunk e mostre o custo total primeiro."*
+3. **Vídeo de dança 1080p:** *"Escolha meu personagem mais recente na Kusart, mostre modelos de dança e anime em 1080p."*
 4. **Edição OC, figurinhas e 4×:** *"Troque a roupa para um casaco de inverno com OC Editor, crie 3 figurinhas com Emoji Workshop e amplie em 4×."*
-5. **Saldo e limites:** *"Verifique meu saldo de créditos KusArt e meu limite OAuth de hoje."*
+5. **Saldo e limites:** *"Verifique meu saldo de créditos Kusart e meu limite OAuth de hoje."*
 
 ---
 
@@ -347,7 +347,7 @@ Todas as 18 ferramentas incluem as 4 anotações MCP padrão (`readOnlyHint`, `d
 - **OAuth 2.1 Discovery:** `https://api.kusa.pics/.well-known/oauth-protected-resource/api/go/mcp` · `https://api.kusa.pics/.well-known/oauth-authorization-server`
 - **Índice LLMs:** [https://kusart.com/llms.txt](https://kusart.com/llms.txt)
 - **Console API Keys / Apps conectados:** [kusart.com/api-for-business/keys](https://kusart.com/api-for-business/keys) · [kusart.com/account/connected-apps](https://kusart.com/account/connected-apps)
-- **KusArt Agent Skills:** [Kazama-Inc/kusart-skills](https://github.com/Kazama-Inc/kusart-skills)
+- **Kusart Agent Skills:** [Kazama-Inc/kusart-skills](https://github.com/Kazama-Inc/kusart-skills)
 
 ---
 
