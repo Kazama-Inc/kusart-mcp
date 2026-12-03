@@ -1,8 +1,8 @@
 <div align="center">
 
-# KusArt MCP Server
+# Kusart MCP Server
 
-**[KusArt](https://kusart.com) 공식 원격 Model Context Protocol(MCP) 서버**
+**[Kusart](https://kusart.com) 공식 원격 Model Context Protocol(MCP) 서버**
 
 로컬 GPU나 모델 설치 없이 **Claude**, **ChatGPT / Codex**, **Gemini**, **DeepSeek**, **Grok**, **Cursor**, **VS Code**, **Windsurf**에서 바로 애니메이션 일러스트, 오리지널 캐릭터(OC), 이모티콘 스티커, 부분 수정(인페인트), 4배 업스케일, AI 애니메이션 영상을 생성하세요.
 
@@ -36,7 +36,7 @@
 
 ## 1. 핵심 기능 및 모델 매트릭스
 
-KusArt MCP는 단순한 이미지 생성 래퍼가 아닌, 완성형 애니메이션·일러스트 제작 파이프라인을 제공합니다.
+Kusart MCP는 단순한 이미지 생성 래퍼가 아닌, 완성형 애니메이션·일러스트 제작 파이프라인을 제공합니다.
 
 - **애니메이션·일러스트 생성 (9개 모델):** 수백 종의 화풍(`Kusa-Anima` 303종, `Kusa-XL` 159종), 개인/추천 캐릭터 LoRA, 고미학 일러스트(`Niji Journey v7`), 가중치 화풍 블렌딩(`Kusa-Easy`), 회화풍 일러스트(`Kusa-Krea2`), 선명한 포스터·UI 타이포그래피(`GPT Image`), 고속·플래그십 편집(`Nano Banana` / `Nano Banana Pro` / `Kusa-Mix`).
 - **AI 영상 및 캐릭터 애니메이션 (4개 모델):** 오디오가 포함된 유려한 애니메이션 영상(`Seedance 2.0`, `MiniMax H3`), 720p/1080p 댄스·모션 템플릿(`Kusa-Dance`), 첫 프레임/마지막 프레임 제어(`Kusa-Unlimited`).
@@ -72,7 +72,7 @@ KusArt MCP는 단순한 이미지 생성 래퍼가 아닌, 완성형 애니메�
 
 ## 2. 인증 방식 및 API 키 발급 가이드
 
-| 항목 | 방식 A: OAuth 2.1 로그인 (개인 추천) | 방식 B: KusArt API 키 (`X-API-Key` 헤더) |
+| 항목 | 방식 A: OAuth 2.1 로그인 (개인 추천) | 방식 B: Kusart API 키 (`X-API-Key` 헤더) |
 | --- | --- | --- |
 | **연결 방법** | URL 입력 → 브라우저 원클릭 로그인 (PKCE + DCR) | HTTP 헤더 `X-API-Key: <API_KEY>` 전송 |
 | **추천 환경** | Claude, Cursor, Codex, Gemini CLI | Grok API, DeepSeek 클라이언트, 자동화 스크립트, CI |
@@ -80,9 +80,9 @@ KusArt MCP는 단순한 이미지 생성 래퍼가 아닌, 완성형 애니메�
 | **한도 관리** | [연결된 앱](https://kusart.com/account/connected-apps)에서 건당/일일 한도 설정 및 즉시 해제 | [API 키 콘솔](https://kusart.com/api-for-business/keys)에서 발급·비활성화·교체 |
 | **개인 기능** | `pick_my_image`, 개인 LoRA, `kusa-dance`, 무료 `enhance_prompt` 지원 | 공개 모델/LoRA 지원 (`enhance_prompt` 1크레딧, `pick_my_image`/`kusa-dance`는 OAuth 전용) |
 
-### KusArt API 키 발급 방법 (5단계)
+### Kusart API 키 발급 방법 (5단계)
 
-1. **KusArt 로그인:** [https://kusart.com](https://kusart.com)에서 로그인하거나 무료 계정을 생성합니다.
+1. **Kusart 로그인:** [https://kusart.com](https://kusart.com)에서 로그인하거나 무료 계정을 생성합니다.
 2. **API 키 콘솔 열기:** **[https://kusart.com/api-for-business/keys](https://kusart.com/api-for-business/keys)**로 이동합니다.
 3. **새 키 생성:** **Create API Key**를 클릭하고 이름(예: `mcp-gemini`, `mcp-deepseek`)을 입력한 뒤 생성합니다.
 4. **즉시 복사 및 저장:** 보안을 위해 전체 키는 생성 시 **딱 한 번**만 표시됩니다. 바로 복사해 환경 변수에 저장하세요:
@@ -127,7 +127,7 @@ Claude Code에서 `/mcp`를 입력해 연결 상태를 확인하세요.
 #### 방법 2: Claude Web & Desktop
 1. **Settings → Connectors → Add custom connector**를 엽니다.
 2. 서버 URL에 `https://api.kusa.pics/api/go/mcp`를 붙여넣습니다.
-3. OAuth 2.1로 KusArt 계정에 로그인합니다.
+3. OAuth 2.1로 Kusart 계정에 로그인합니다.
 
 </details>
 
@@ -153,7 +153,7 @@ http_headers = { "X-API-Key" = "YOUR_KUSART_API_KEY" }
 ```json
 {
   "model": "gpt-5",
-  "input": "KusArt 애니메이션 모델 목록을 보여주고 Kusa-Anima 1:1 일러스트 견적을 알려줘.",
+  "input": "Kusart 애니메이션 모델 목록을 보여주고 Kusa-Anima 1:1 일러스트 견적을 알려줘.",
   "tools": [
     {
       "type": "mcp",
@@ -203,7 +203,7 @@ Gemini CLI를 재시작한 뒤 `/mcp`로 연결을 확인하세요.
 <details>
 <summary><strong>🐳 DeepSeek — Cherry Studio, Cline / Roo Code & Claude Code + DeepSeek API</strong></summary>
 
-DeepSeek 웹 채팅은 아직 원격 MCP를 기본 지원하지 않으므로 MCP 지원 클라이언트에 DeepSeek API + KusArt API 키를 연결해 사용합니다.
+DeepSeek 웹 채팅은 아직 원격 MCP를 기본 지원하지 않으므로 MCP 지원 클라이언트에 DeepSeek API + Kusart API 키를 연결해 사용합니다.
 
 #### 방법 1: Cherry Studio / ChatWise / Open WebUI
 1. 모델 공급자로 **DeepSeek**(`deepseek-chat` 또는 `deepseek-reasoner`)을 선택합니다.
@@ -247,7 +247,7 @@ claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp \
 ```json
 {
   "model": "grok-4",
-  "input": "KusArt MCP로 kusa-anima에서 사용할 수 있는 화풍을 조회해줘.",
+  "input": "Kusart MCP로 kusa-anima에서 사용할 수 있는 화풍을 조회해줘.",
   "tools": [
     {
       "type": "mcp",
@@ -368,10 +368,10 @@ LLM 공급자를 Grok으로 선택하고 아래 Streamable HTTP 서버를 추가
 ### 바로 써볼 수 있는 프롬프트
 
 1. **화풍 갤러리로 일러스트 생성:** *"Kusa-Anima에서 수채화풍 갤러리를 열어줘. 비 오는 밤 등불을 든 은발 무녀를 견적 낸 뒤 확인하면 생성해줘."*
-2. **다중 모델 나란히 비교:** *"사이버펑크 고양이 카페 포스터에 어울리는 KusArt 모델 3개를 나란히 비교해줘. 먼저 총 크레딧부터 알려줘."*
-3. **캐릭터 댄스 영상:** *"최근 KusArt 내 작품에서 캐릭터 이미지를 고르고, 댄스 템플릿을 보여준 뒤 1080p 댄스 영상으로 만들어줘."*
+2. **다중 모델 나란히 비교:** *"사이버펑크 고양이 카페 포스터에 어울리는 Kusart 모델 3개를 나란히 비교해줘. 먼저 총 크레딧부터 알려줘."*
+3. **캐릭터 댄스 영상:** *"최근 Kusart 내 작품에서 캐릭터 이미지를 고르고, 댄스 템플릿을 보여준 뒤 1080p 댄스 영상으로 만들어줘."*
 4. **OC 의상 변경·스티커·4배 확대:** *"이 캐릭터 이미지를 OC Editor로 겨울 코트 의상으로 바꾸고, Emoji Workshop으로 귀여운 스티커 3장을 만든 뒤 메인 이미지를 4배 업스케일해줘."*
-5. **잔액 및 OAuth 한도 조회:** *"내 KusArt 크레딧 잔액과 오늘 OAuth 사용 한도를 확인해줘."*
+5. **잔액 및 OAuth 한도 조회:** *"내 Kusart 크레딧 잔액과 오늘 OAuth 사용 한도를 확인해줘."*
 
 ---
 
@@ -397,7 +397,7 @@ LLM 공급자를 Grok으로 선택하고 아래 Streamable HTTP 서버를 추가
 | `pick_lora` | 개인 LoRA(OAuth) 및 추천 `kusa-anima` LoRA 선택 (트리거 워드 자동 추가) | OAuth / API Key · 무료 |
 | `pick_template` | `kusa-video` / `kusa-motion` / `kusa-flash` / `image-pro` 템플릿 선택 | OAuth / API Key · 무료 |
 | `pick_dance_template` | 영상 미리보기가 포함된 `kusa-dance` 댄스 템플릿 탐색 | OAuth / API Key · 무료 |
-| `pick_my_image` | 최근 KusArt 내 작품에서 참조/편집/스티커/업스케일용 이미지 선택 | **OAuth 전용** · 무료 |
+| `pick_my_image` | 최근 Kusart 내 작품에서 참조/편집/스티커/업스케일용 이미지 선택 | **OAuth 전용** · 무료 |
 | `pick_inpaint_area` | 부분 재그리기 영역을 칠하는 브러시 캔버스 | OAuth / API Key · 무료 |
 | `enhance_prompt` | 짧은 아이디어를 Danbooru 태그 프롬프트로 확장 | OAuth(무료) / API Key(1크레딧) |
 
@@ -431,7 +431,7 @@ LLM 공급자를 Grok으로 선택하고 아래 Streamable HTTP 서버를 추가
 | **LLMs 인덱스 (llms.txt)** | [https://kusart.com/llms.txt](https://kusart.com/llms.txt) |
 | **API 키 콘솔** | [https://kusart.com/api-for-business/keys](https://kusart.com/api-for-business/keys) |
 | **OAuth 연결된 앱 및 한도** | [https://kusart.com/account/connected-apps](https://kusart.com/account/connected-apps) |
-| **KusArt Agent Skills (REST CLI)** | [Kazama-Inc/kusart-skills](https://github.com/Kazama-Inc/kusart-skills) |
+| **Kusart Agent Skills (REST CLI)** | [Kazama-Inc/kusart-skills](https://github.com/Kazama-Inc/kusart-skills) |
 
 ---
 

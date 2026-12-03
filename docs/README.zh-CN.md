@@ -1,8 +1,8 @@
 <div align="center">
 
-# KusArt MCP Server
+# Kusart MCP Server
 
-**[KusArt](https://kusart.com) 官方远程 Model Context Protocol（MCP）服务**
+**[Kusart](https://kusart.com) 官方远程 Model Context Protocol（MCP）服务**
 
 无需本地显卡或部署模型，直接在 **Claude**、**ChatGPT / Codex**、**Gemini**、**DeepSeek**、**Grok**、**Cursor**、**VS Code** 与 **Windsurf** 中生成二次元插画、原创角色（OC）、表情包贴纸、局部重绘（Inpaint）、4 倍超分放大与 AI 动漫视频。
 
@@ -36,7 +36,7 @@
 
 ## 1. 核心能力与在线模型矩阵
 
-KusArt MCP 面向完整的二次元视觉与视频创作链路，而不是简陋的单点文生图接口：
+Kusart MCP 面向完整的二次元视觉与视频创作链路，而不是简陋的单点文生图接口：
 
 - **二次元与插画生成（9 款模型）：** 内置数百种精选二次元画风（`Kusa-Anima` 303 种画风、`Kusa-XL` 159 种画风），支持个人及精选角色/画风 LoRA、高审美插画（`Niji Journey v7`）、画风权重融合（`Kusa-Easy`）、手绘厚涂质感（`Kusa-Krea2`）、高清晰排版与文字海报（`GPT Image`），以及快速/旗舰级出图与改图（`Nano Banana` / `Nano Banana Pro` / `Kusa-Mix`）。
 - **AI 视频与角色动画（4 款模型）：** 将立绘或插画转为带音效的流畅动漫视频（`Seedance 2.0`、`MiniMax H3`），用现成舞蹈/动作模板驱动角色跳 720p/1080p 舞蹈（`Kusa-Dance`），或进行首尾帧精准控制图生视频（`Kusa-Unlimited`）。
@@ -72,9 +72,9 @@ KusArt MCP 面向完整的二次元视觉与视频创作链路，而不是简陋
 
 ## 2. 鉴权方式与 API Key 申请指引
 
-KusArt MCP 支持两种鉴权方式，按客户端场景自由选择：
+Kusart MCP 支持两种鉴权方式，按客户端场景自由选择：
 
-| 对比维度 | 方式 A：OAuth 2.1 一键登录（个人推荐） | 方式 B：KusArt API Key（`X-API-Key` 请求头） |
+| 对比维度 | 方式 A：OAuth 2.1 一键登录（个人推荐） | 方式 B：Kusart API Key（`X-API-Key` 请求头） |
 | --- | --- | --- |
 | **接入方式** | 填 URL → 浏览器一键登录授权（PKCE + DCR） | 携带请求头 `X-API-Key: <你的 API Key>` |
 | **适用场景** | Claude、Cursor、Codex、Gemini CLI 等个人交互创作 | Grok API、DeepSeek 客户端、脚本/自动化、CI 与团队调用 |
@@ -82,9 +82,9 @@ KusArt MCP 支持两种鉴权方式，按客户端场景自由选择：
 | **风控与管控** | 支持单次与每日积分上限，随时在 [已连接应用](https://kusart.com/account/connected-apps) 调整或撤销 | 随时在 [API 密钥管理](https://kusart.com/api-for-business/keys) 创建、禁用或轮换 |
 | **个人资产与能力** | 解锁 `pick_my_image`、个人 LoRA、`kusa-dance`、免费 `enhance_prompt` | 可用全部公开模型与 LoRA（`enhance_prompt` 1 积分/次；`pick_my_image` 与 `kusa-dance` 仅限 OAuth） |
 
-### 如何申请 KusArt API Key（5 步上手）
+### 如何申请 Kusart API Key（5 步上手）
 
-1. **登录 KusArt 账号：** 访问 [https://kusart.com](https://kusart.com) 登录或免费注册账号。
+1. **登录 Kusart 账号：** 访问 [https://kusart.com](https://kusart.com) 登录或免费注册账号。
 2. **进入 API 密钥控制台：** 打开 **[https://kusart.com/api-for-business/keys](https://kusart.com/api-for-business/keys)**（或在 API 门户左侧导航点击 **API Keys**）。
 3. **创建新密钥：** 点击 **Create API Key（创建 API 密钥）**，填写易识别的名称（如 `mcp-deepseek` 或 `mcp-gemini`）后确认创建。
 4. **立即复制并保存：** 出于安全考虑，完整密钥在创建成功弹窗中**仅展示一次**。请立即复制并写入本地环境变量：
@@ -120,7 +120,7 @@ KusArt MCP 支持两种鉴权方式，按客户端场景自由选择：
 # OAuth 2.1 一键登录（推荐，无需 API Key）
 claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp
 
-# 或使用 KusArt API Key
+# 或使用 Kusart API Key
 claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp \
   --header "X-API-Key: ${KUSART_API_KEY}"
 ```
@@ -129,7 +129,7 @@ claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp \
 #### 方式 2：Claude 网页版与桌面端
 1. 打开 **Settings → Connectors → Add custom connector**。
 2. 粘贴服务器地址 `https://api.kusa.pics/api/go/mcp`。
-3. 使用 KusArt 账号完成 OAuth 2.1 授权（可在授权页设置单次与每日积分上限）。
+3. 使用 Kusart 账号完成 OAuth 2.1 授权（可在授权页设置单次与每日积分上限）。
 
 </details>
 
@@ -155,7 +155,7 @@ http_headers = { "X-API-Key" = "YOUR_KUSART_API_KEY" }
 ```json
 {
   "model": "gpt-5",
-  "input": "列出 KusArt 的二次元出图模型，并用 Kusa-Anima 报价一张 1:1 插画。",
+  "input": "列出 Kusart 的二次元出图模型，并用 Kusa-Anima 报价一张 1:1 插画。",
   "tools": [
     {
       "type": "mcp",
@@ -179,7 +179,7 @@ http_headers = { "X-API-Key" = "YOUR_KUSART_API_KEY" }
 # OAuth / 默认 Streamable HTTP
 gemini mcp add --transport http kusart https://api.kusa.pics/api/go/mcp
 
-# 或使用 KusArt API Key（加 -s user 写入全局配置）
+# 或使用 Kusart API Key（加 -s user 写入全局配置）
 gemini mcp add --transport http -s user kusart https://api.kusa.pics/api/go/mcp \
   --header "X-API-Key: ${KUSART_API_KEY}"
 ```
@@ -205,7 +205,7 @@ gemini mcp add --transport http -s user kusart https://api.kusa.pics/api/go/mcp 
 <details>
 <summary><strong>🐳 DeepSeek — Cherry Studio、Cline / Roo Code 与 Claude Code + DeepSeek API</strong></summary>
 
-DeepSeek 网页对话暂未原生托管远程 MCP 连接器，可通过支持 MCP 的客户端搭配 DeepSeek API Key + KusArt API Key 无缝使用：
+DeepSeek 网页对话暂未原生托管远程 MCP 连接器，可通过支持 MCP 的客户端搭配 DeepSeek API Key + Kusart API Key 无缝使用：
 
 #### 方式 1：Cherry Studio / ChatWise / Open WebUI
 1. 在客户端中选择 **DeepSeek** 模型（`deepseek-chat` 或 `deepseek-reasoner`）。
@@ -251,7 +251,7 @@ xAI Responses API 支持在 `tools` 数组中直接挂载远程 MCP 服务：
 ```json
 {
   "model": "grok-4",
-  "input": "调用 KusArt MCP 列出 kusa-anima 可用的二次元画风。",
+  "input": "调用 Kusart MCP 列出 kusa-anima 可用的二次元画风。",
   "tools": [
     {
       "type": "mcp",
@@ -364,7 +364,7 @@ xAI Responses API 支持在 `tools` 数组中直接挂载远程 MCP 服务：
 
 ## 4. 使用方式：完整工作流与对话示例
 
-接入后，直接用自然语言跟 AI 对话即可。KusArt MCP 会自动串联画风选配、免费报价、下单与轮询取图：
+接入后，直接用自然语言跟 AI 对话即可。Kusart MCP 会自动串联画风选配、免费报价、下单与轮询取图：
 
 ```text
 用户说出创意需求
@@ -386,7 +386,7 @@ xAI Responses API 支持在 `tools` 数组中直接挂载远程 MCP 服务：
    - 自动调用：`compare_models`（先报价，确认后再 `confirm=true`）
 
 3. **让自己的角色动起来 / 跳舞蹈视频**
-   > “从我最近在 KusArt 画的作品里选一张角色图，打开舞蹈模板让我挑一段，生成 1080p 角色跳舞视频。”
+   > “从我最近在 Kusart 画的作品里选一张角色图，打开舞蹈模板让我挑一段，生成 1080p 角色跳舞视频。”
    - 自动调用：`pick_my_image` → `pick_dance_template` → `prepare_task` → `create_task` → `get_task`
 
 4. **OC 换装 + 做表情包 + 4 倍印刷超分**
@@ -394,7 +394,7 @@ xAI Responses API 支持在 `tools` 数组中直接挂载远程 MCP 服务：
    - 自动调用：`prepare_task`（`oc-editor`）→ `create_task` → `prepare_task`（`emoji-workshop`）→ `prepare_task`（`upscale`）
 
 5. **查询积分余额与 OAuth 消费上限**
-   > “帮我查一下 KusArt 剩余积分和今天的 OAuth 消费限额。”
+   > “帮我查一下 Kusart 剩余积分和今天的 OAuth 消费限额。”
    - 自动调用：`get_balance`
 
 ---
@@ -421,7 +421,7 @@ xAI Responses API 支持在 `tools` 数组中直接挂载远程 MCP 服务：
 | `pick_lora` | 浏览个人自训 LoRA（OAuth）与精选 `kusa-anima` LoRA，自动带触发词 | OAuth / API Key · 免费 |
 | `pick_template` | 为 `kusa-video` / `kusa-motion` / `kusa-flash` / `image-pro` 选带封面的玩法模板 | OAuth / API Key · 免费 |
 | `pick_dance_template` | 浏览带视频预览的 `kusa-dance` 舞蹈动作模板 | OAuth / API Key · 免费 |
-| `pick_my_image` | 从自己的 KusArt 历史作品选图（用于参考图、首尾帧、放大、表情包、改图） | **仅 OAuth** · 免费 |
+| `pick_my_image` | 从自己的 Kusart 历史作品选图（用于参考图、首尾帧、放大、表情包、改图） | **仅 OAuth** · 免费 |
 | `pick_inpaint_area` | 打开交互式涂抹画板，精准标记需要局部重绘的区域 | OAuth / API Key · 免费 |
 | `enhance_prompt` | 将简短中文/外文想法扩写成高质量 Danbooru 标签式提示词 | OAuth（免费）/ API Key（1 积分） |
 
@@ -455,7 +455,7 @@ xAI Responses API 支持在 `tools` 数组中直接挂载远程 MCP 服务：
 | **大模型站点与 API 索引（llms.txt）** | [https://kusart.com/llms.txt](https://kusart.com/llms.txt) |
 | **API 密钥控制台** | [https://kusart.com/api-for-business/keys](https://kusart.com/api-for-business/keys) |
 | **OAuth 已连接应用与限额管理** | [https://kusart.com/account/connected-apps](https://kusart.com/account/connected-apps) |
-| **KusArt Agent Skills（REST 命令行技能包）** | [Kazama-Inc/kusart-skills](https://github.com/Kazama-Inc/kusart-skills) |
+| **Kusart Agent Skills（REST 命令行技能包）** | [Kazama-Inc/kusart-skills](https://github.com/Kazama-Inc/kusart-skills) |
 
 ---
 
@@ -466,7 +466,7 @@ xAI Responses API 支持在 `tools` 数组中直接挂载远程 MCP 服务：
 - **OAuth 2.1 会申请哪些权限？**
   仅申请三项最小权限：`tasks:create`（发起与取消生成）、`tasks:read`（查询结果与浏览历史作品）、`billing:read`（查看余额与限额），无法修改密码或管理其他授权。
 - **为什么 `kusa-dance` 和 `pick_my_image` 要求 OAuth 登录？**
-  这两项能力需要读取你的个人 KusArt 作品库或个人钱包，属于用户态能力，不支持使用 B 端 API Key 调用。
+  这两项能力需要读取你的个人 Kusart 作品库或个人钱包，属于用户态能力，不支持使用 B 端 API Key 调用。
 - **上传本地文件有多大限制？**
   `upload_image` 与 `upload_media` 支持最大 **10 MB** 的 base64 上传；更大的图片/视频/音频文件可直接传入公开 HTTPS URL。
 - **技术支持与商业额度合作**
