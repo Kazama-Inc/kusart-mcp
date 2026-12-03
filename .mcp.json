@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "kusart": {
+      "type": "http",
+      "url": "https://api.kusa.pics/api/go/mcp"
+    }
+  }
+}
