@@ -1,7 +1,17 @@
+      
 name: Publish to Official MCP Registry
+
+# Publishes server.json as com.kusart/anime, verified through
+# https://kusart.com/.well-known/mcp-registry-auth (HTTP domain auth).
+# Requires repo secret MCP_REGISTRY_PRIVATE_KEY (Ed25519 private key, hex).
 
 on:
   workflow_dispatch:
+    inputs:
+      deprecate_legacy:
+        description: "Also mark the legacy io.github.Kazama-Inc/kusart entry as deprecated"
+        type: boolean
+        default: false
   push:
     tags:
       - 'v*'
@@ -10,16 +20,37 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
-      id-token: write
       contents: read
     steps:
       - uses: actions/checkout@v4
       - name: Install mcp-publisher
         run: |
           curl -sSL https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz | tar -xz
-          chmod +x mcp-publisher          
-      - name: Validate & Publish via GitHub OIDC
+          chmod +x mcp-publisher
+      - name: Validate & publish via kusart.com HTTP auth
+        env:
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_REGISTRY_PRIVATE_KEY }}
         run: |
           ./mcp-publisher validate server.json
+          ./mcp-publisher login http --domain kusart.com
+          ./mcp-publisher publish server.json
+
+  deprecate-legacy:
+    if: github.event_name == 'workflow_dispatch' && inputs.deprecate_legacy
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Install mcp-publisher
+        run: |
+          curl -sSL https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz | tar -xz
+          chmod +x mcp-publisher
+      - name: Deprecate io.github.Kazama-Inc/kusart
+        run: |
           ./mcp-publisher login github-oidc
-          ./mcp-publisher publish server.json      
+          ./mcp-publisher status --status deprecated --all-versions \
+            --message "Moved to com.kusart/anime" io.github.Kazama-Inc/kusart
+
+    
