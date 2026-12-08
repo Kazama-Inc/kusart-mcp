@@ -7,7 +7,7 @@
 Generate anime illustrations, original characters (OCs), stickers, localized inpainting edits, 4× upscales, and AI anime videos directly inside **Claude**, **ChatGPT / Codex**, **Gemini**, **DeepSeek**, **Grok**, **Cursor**, **VS Code**, and **Windsurf** — with zero local GPU or model installation.
 
 [![Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP-6366f1)](https://modelcontextprotocol.io)
-[![Tools](https://img.shields.io/badge/MCP%20Tools-18%20Annotated-10b981)](#5-complete-tool-reference-18-tools)
+[![Tools](https://img.shields.io/badge/MCP%20Tools-21%20Annotated-10b981)](#5-complete-tool-reference-21-tools)
 [![Models](https://img.shields.io/badge/Live%20Models-17%20Image%20%26%20Video-f59e0b)](#1-core-capabilities--model-matrix)
 [![Auth](https://img.shields.io/badge/Auth-OAuth%202.1%20%7C%20API%20Key-0ea5e9)](#2-authentication--how-to-get-an-api-key)
 [![License](https://img.shields.io/badge/License-MIT-64748b)](LICENSE)
@@ -30,7 +30,7 @@ Generate anime illustrations, original characters (OCs), stickers, localized inp
 2. [Authentication & How to Get an API Key](#2-authentication--how-to-get-an-api-key)
 3. [Quick Connect by AI Model & Client](#3-quick-connect-by-ai-model--client)
 4. [How to Use: Workflow & Prompt Examples](#4-how-to-use-workflow--prompt-examples)
-5. [Complete Tool Reference (18 Tools)](#5-complete-tool-reference-18-tools)
+5. [Complete Tool Reference (21 Tools)](#5-complete-tool-reference-21-tools)
 6. [Discovery Endpoints & Ecosystem](#6-discovery-endpoints--ecosystem)
 7. [Security, Spending Controls & FAQ](#7-security-spending-controls--faq)
 
@@ -401,9 +401,9 @@ User request
 
 ---
 
-## 5. Complete Tool Reference (18 Tools)
+## 5. Complete Tool Reference (21 Tools)
 
-All 18 tools declare complete MCP `annotations` (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) so MCP hosts distinguish safe read-only queries from billable or destructive actions.
+All 21 tools declare complete MCP `annotations` (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) so MCP hosts distinguish safe read-only queries from billable or destructive actions.
 
 ### 5.1 Discovery, Quoting & Account Balance (Read-only · Free)
 
@@ -443,6 +443,16 @@ All 18 tools declare complete MCP `annotations` (`readOnlyHint`, `destructiveHin
 | `get_task` | Poll progress, retrieve full-resolution image/video URLs, preview thumbnails, and suggested `next_steps` | Read-only · Free |
 | `cancel_task` | Cancel a pending or running generation task | Destructive · Idempotent |
 
+### 5.5 Watermark & Privacy Settings
+
+These settings belong to the Kusart account and are the same ones the Kusart website uses.
+
+| Tool | Purpose | Auth & Cost |
+| --- | --- | --- |
+| `get_my_settings` | Show whether new results get the Kusart watermark, are public, or are copy-protected, and what the account is allowed to change | OAuth / API Key · Read-only · Free |
+| `set_watermark` | Save whether new results get the watermark (only members can turn it off) | OAuth / API Key · Free |
+| `set_visibility` | Save whether new results are public or private (only members can keep results private) | OAuth / API Key · Free |
+
 ---
 
 ## 6. Discovery Endpoints & Ecosystem
@@ -473,6 +483,8 @@ All 18 tools declare complete MCP `annotations` (`readOnlyHint`, `destructiveHin
   `upload_image` and `upload_media` accept base64 payloads up to **10 MB**. For larger files, pass any public HTTPS image/video/audio URL directly in task parameters.
 - **Need help or enterprise quota?**
   Visit [kusart.com/api-for-business](https://kusart.com/api-for-business) or contact `support@kusart.com`. Terms: [kusart.com/terms](https://kusart.com/terms) · Privacy: [kusart.com/privacy](https://kusart.com/privacy).
+- **Do results have a watermark, and are they public?**
+  By default, results made through MCP get the Kusart watermark, and with OAuth sign-in they are also public (they may appear in the Kusart community). Both follow your Kusart account settings, the same ones the website uses. Only members can turn the watermark off or keep results private, with `set_watermark` / `set_visibility` or on the account page at kusart.com; `get_my_settings` shows what will apply, and `create_task` results include `applied_settings`. Over an API key connection, results are public only when a request asks for it. Direct REST API calls (not through MCP) get no watermark unless they send `watermark: true`.
 
 ## License
 

@@ -7,7 +7,7 @@
 ローカル GPU やモデルの導入は不要。**Claude**・**ChatGPT / Codex**・**Gemini**・**DeepSeek**・**Grok**・**Cursor**・**VS Code**・**Windsurf** から直接、アニメイラスト・オリジナルキャラクター（OC）・スタンプ・部分再描画（インペイント）・4倍アップスケール・AIアニメ動画を生成できます。
 
 [![Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP-6366f1)](https://modelcontextprotocol.io)
-[![Tools](https://img.shields.io/badge/MCP%20Tools-18%20Annotated-10b981)](#5-全18ツールリファレンス)
+[![Tools](https://img.shields.io/badge/MCP%20Tools-21%20Annotated-10b981)](#5-全21ツールリファレンス)
 [![Models](https://img.shields.io/badge/Live%20Models-17%20Image%20%26%20Video-f59e0b)](#1-主な機能と対応モデル一覧)
 [![Auth](https://img.shields.io/badge/Auth-OAuth%202.1%20%7C%20API%20Key-0ea5e9)](#2-認証方式と-api-キーの取得方法)
 [![License](https://img.shields.io/badge/License-MIT-64748b)](../LICENSE)
@@ -28,7 +28,7 @@
 2. [認証方式と API キーの取得方法](#2-認証方式と-api-キーの取得方法)
 3. [AI モデル・クライアント別クイック接続（クリックで展開）](#3-ai-モデルクライアント別クイック接続クリックで展開)
 4. [使い方：ワークフローとプロンプト例](#4-使い方ワークフローとプロンプト例)
-5. [全18ツールリファレンス](#5-全18ツールリファレンス)
+5. [全21ツールリファレンス](#5-全21ツールリファレンス)
 6. [ディスカバリーエンドポイントと関連リンク](#6-ディスカバリーエンドポイントと関連リンク)
 7. [セキュリティ・上限設定・よくある質問](#7-セキュリティ上限設定よくある質問)
 
@@ -376,7 +376,7 @@ claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp \
 
 ---
 
-## 5. 全18ツールリファレンス
+## 5. 全21ツールリファレンス
 
 すべてのツールに MCP 標準 `annotations`（`readOnlyHint` / `destructiveHint` / `idempotentHint` / `openWorldHint`）を完備しています。
 
@@ -418,6 +418,16 @@ claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp \
 | `get_task` | 進捗確認、高解像度 URL 取得、次のステップ提案 | 読み取り専用・無料 |
 | `cancel_task` | 待機中または実行中のタスクをキャンセル | 破壊的・冪等 |
 
+### 5.5 透かしと公開の設定
+
+アカウント単位の設定で、Kusart のサイトと同じ設定が使われます。
+
+| ツール名 | 説明 | 認証・費用 |
+| --- | --- | --- |
+| `get_my_settings` | これから作る作品に Kusart の透かしが入るか、公開されるか、コピー保護がかかるかと、アカウントで変更できる項目を確認 | OAuth / API キー・読み取り専用・無料 |
+| `set_watermark` | これから作る作品に透かしを入れるかを保存（透かしを外せるのは会員のみ） | OAuth / API キー・無料 |
+| `set_visibility` | これから作る作品を公開か非公開かで保存（非公開にできるのは会員のみ） | OAuth / API キー・無料 |
+
 ---
 
 ## 6. ディスカバリーエンドポイントと関連リンク
@@ -442,6 +452,8 @@ claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp \
 - **OAuth 2.1 の権限範囲は？** `tasks:create`、`tasks:read`、`billing:read` の最小3スコープのみです。パスワード変更や他の認可設定にはアクセスできません。
 - **ファイルアップロード上限は？** `upload_image` / `upload_media` は最大 **10 MB**（base64）です。それ以上のファイルは公開 HTTPS URL を直接渡してください。
 - **お問い合わせ：** [kusart.com/api-for-business](https://kusart.com/api-for-business) · `support@kusart.com` · [利用規約](https://kusart.com/terms) · [プライバシーポリシー](https://kusart.com/privacy)
+- **作品に透かしは入りますか？公開されますか？**
+  MCP で作った作品には既定で Kusart の透かしが入り、OAuth でサインインした場合は既定で公開されます（Kusart のコミュニティに表示されることがあります）。どちらも Kusart アカウントの設定に従い、サイトと同じ設定が使われます。透かしを外したり非公開にしたりできるのは会員だけで、`set_watermark` / `set_visibility` または kusart.com のアカウントページで変更できます。実際に適用される内容は `get_my_settings` で確認でき、`create_task` の結果にも `applied_settings` が入ります。API キーで接続した場合は、リクエストで指定したときだけ公開されます。MCP を通さず REST API を直接呼ぶ場合は、`watermark: true` を送らない限り透かしは入りません。
 
 ## ライセンス
 

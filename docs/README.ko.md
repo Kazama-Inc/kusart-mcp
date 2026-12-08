@@ -7,7 +7,7 @@
 로컬 GPU나 모델 설치 없이 **Claude**, **ChatGPT / Codex**, **Gemini**, **DeepSeek**, **Grok**, **Cursor**, **VS Code**, **Windsurf**에서 바로 애니메이션 일러스트, 오리지널 캐릭터(OC), 이모티콘 스티커, 부분 수정(인페인트), 4배 업스케일, AI 애니메이션 영상을 생성하세요.
 
 [![Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP-6366f1)](https://modelcontextprotocol.io)
-[![Tools](https://img.shields.io/badge/MCP%20Tools-18%20Annotated-10b981)](#5-전체-도구-레퍼런스-18개)
+[![Tools](https://img.shields.io/badge/MCP%20Tools-21%20Annotated-10b981)](#5-전체-도구-레퍼런스-21개)
 [![Models](https://img.shields.io/badge/Live%20Models-17%20Image%20%26%20Video-f59e0b)](#1-핵심-기능-및-모델-매트릭스)
 [![Auth](https://img.shields.io/badge/Auth-OAuth%202.1%20%7C%20API%20Key-0ea5e9)](#2-인증-방식-및-api-키-발급-가이드)
 [![License](https://img.shields.io/badge/License-MIT-64748b)](../LICENSE)
@@ -28,7 +28,7 @@
 2. [인증 방식 및 API 키 발급 가이드](#2-인증-방식-및-api-키-발급-가이드)
 3. [AI 모델·클라이언트별 빠른 연결 (클릭하여 펼치기)](#3-ai-모델클라이언트별-빠른-연결-클릭하여-펼치기)
 4. [사용법: 워크플로우 및 프롬프트 예시](#4-사용법-워크플로우-및-프롬프트-예시)
-5. [전체 도구 레퍼런스 (18개)](#5-전체-도구-레퍼런스-18개)
+5. [전체 도구 레퍼런스 (21개)](#5-전체-도구-레퍼런스-21개)
 6. [자동 탐색 엔드포인트 및 생태계](#6-자동-탐색-엔드포인트-및-생태계)
 7. [보안, 지출 한도 및 FAQ](#7-보안-지출-한도-및-faq)
 
@@ -375,9 +375,9 @@ LLM 공급자를 Grok으로 선택하고 아래 Streamable HTTP 서버를 추가
 
 ---
 
-## 5. 전체 도구 레퍼런스 (18개)
+## 5. 전체 도구 레퍼런스 (21개)
 
-모든 18개 도구에는 표준 MCP `annotations`(`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`)가 선언되어 있습니다.
+모든 21개 도구에는 표준 MCP `annotations`(`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`)가 선언되어 있습니다.
 
 ### 5.1 탐색·견적·잔액 (읽기 전용 · 무료)
 
@@ -417,6 +417,16 @@ LLM 공급자를 Grok으로 선택하고 아래 Streamable HTTP 서버를 추가
 | `get_task` | 진행 상태 조회, 고해상도 이미지/영상 URL 및 다음 단계 제안 반환 | 읽기 전용 · 무료 |
 | `cancel_task` | 대기 중이거나 실행 중인 작업 취소 | 파괴적 · 멱등 |
 
+### 5.5 워터마크 및 공개 설정
+
+계정 단위 설정이며 Kusart 웹사이트와 같은 설정을 사용합니다.
+
+| 도구명 | 설명 | 인증 및 비용 |
+| --- | --- | --- |
+| `get_my_settings` | 앞으로 만드는 결과물에 Kusart 워터마크가 들어가는지, 공개되는지, 복사 방지가 걸리는지와 계정에서 바꿀 수 있는 항목 확인 | OAuth / API Key · 읽기 전용 · 무료 |
+| `set_watermark` | 앞으로 만드는 결과물에 워터마크를 넣을지 저장 (워터마크는 멤버만 끌 수 있음) | OAuth / API Key · 무료 |
+| `set_visibility` | 앞으로 만드는 결과물을 공개 또는 비공개로 저장 (비공개는 멤버만 가능) | OAuth / API Key · 무료 |
+
 ---
 
 ## 6. 자동 탐색 엔드포인트 및 생태계
@@ -441,6 +451,8 @@ LLM 공급자를 Grok으로 선택하고 아래 Streamable HTTP 서버를 추가
 - **OAuth 2.1이 요청하는 권한은?** `tasks:create`, `tasks:read`, `billing:read` 3가지 최소 권한만 요청합니다.
 - **파일 업로드 제한은?** `upload_image` / `upload_media`는 최대 **10 MB** base64 업로드를 지원하며, 더 큰 파일은 공개 HTTPS URL을 직접 전달하면 됩니다.
 - **문의:** [kusart.com/api-for-business](https://kusart.com/api-for-business) · `support@kusart.com` · [이용약관](https://kusart.com/terms) · [개인정보 처리방침](https://kusart.com/privacy)
+- **결과물에 워터마크가 들어가나요? 공개되나요?**
+  MCP로 만든 결과물에는 기본적으로 Kusart 워터마크가 들어가고, OAuth로 로그인한 경우 기본적으로 공개됩니다 (Kusart 커뮤니티에 표시될 수 있음). 두 항목 모두 Kusart 계정 설정을 따르며 웹사이트와 같은 설정을 사용합니다. 워터마크를 끄거나 비공개로 하는 것은 멤버만 가능하며, `set_watermark` / `set_visibility` 또는 kusart.com 계정 페이지에서 바꿀 수 있습니다. 실제로 적용될 내용은 `get_my_settings`로 확인할 수 있고 `create_task` 결과에도 `applied_settings`가 포함됩니다. API 키로 연결한 경우에는 요청에서 지정할 때만 공개됩니다. MCP를 거치지 않고 REST API를 직접 호출하면 `watermark: true`를 보내지 않는 한 워터마크가 들어가지 않습니다.
 
 ## 라이선스
 

@@ -7,7 +7,7 @@
 Gere ilustrações anime, personagens originais (OCs), figurinhas, retoques localizados (inpainting), ampliações 4× e vídeos anime com IA diretamente no **Claude**, **ChatGPT / Codex**, **Gemini**, **DeepSeek**, **Grok**, **Cursor**, **VS Code** e **Windsurf** — sem GPU local nem instalação de modelos.
 
 [![Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP-6366f1)](https://modelcontextprotocol.io)
-[![Tools](https://img.shields.io/badge/MCP%20Tools-18%20Annotated-10b981)](#5-referência-completa-das-18-ferramentas)
+[![Tools](https://img.shields.io/badge/MCP%20Tools-21%20Annotated-10b981)](#5-referência-completa-das-21-ferramentas)
 [![Models](https://img.shields.io/badge/Live%20Models-17%20Image%20%26%20Video-f59e0b)](#1-recursos-principais-e-catálogo-de-modelos)
 [![Auth](https://img.shields.io/badge/Auth-OAuth%202.1%20%7C%20API%20Key-0ea5e9)](#2-autenticação-e-como-obter-uma-api-key)
 [![License](https://img.shields.io/badge/License-MIT-64748b)](../LICENSE)
@@ -28,7 +28,7 @@ Gere ilustrações anime, personagens originais (OCs), figurinhas, retoques loca
 2. [Autenticação e como obter uma API Key](#2-autenticação-e-como-obter-uma-api-key)
 3. [Conexão rápida por modelo de IA e cliente](#3-conexão-rápida-por-modelo-de-ia-e-cliente)
 4. [Como usar: fluxo de trabalho e exemplos de prompts](#4-como-usar-fluxo-de-trabalho-e-exemplos-de-prompts)
-5. [Referência completa das 18 ferramentas](#5-referência-completa-das-18-ferramentas)
+5. [Referência completa das 21 ferramentas](#5-referência-completa-das-21-ferramentas)
 6. [Endpoints de descoberta e ecossistema](#6-endpoints-de-descoberta-e-ecossistema)
 7. [Segurança, limites de gasto e FAQ](#7-segurança-limites-de-gasto-e-faq)
 
@@ -326,9 +326,9 @@ Pedido em linguagem natural
 
 ---
 
-## 5. Referência completa das 18 ferramentas
+## 5. Referência completa das 21 ferramentas
 
-Todas as 18 ferramentas incluem as 4 anotações MCP padrão (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`).
+Todas as 21 ferramentas incluem as 4 anotações MCP padrão (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`).
 
 | Módulo | Ferramentas | Acesso e custo |
 | --- | --- | --- |
@@ -336,6 +336,7 @@ Todas as 18 ferramentas incluem as 4 anotações MCP padrão (`readOnlyHint`, `d
 | **Seletores visuais e prompts** | `pick_style`, `pick_lora`, `pick_template`, `pick_dance_template`, `pick_my_image` (**só OAuth**), `pick_inpaint_area`, `enhance_prompt` | Grátis (`enhance_prompt`: grátis OAuth / 1 crédito API Key) |
 | **Geração e mídia** | `create_task` (`kusa-dance` só OAuth), `compare_models`, `upload_image`, `upload_media` | Gerações com orçamento prévio; uploads grátis ≤ 10 MB |
 | **Controle de tarefas** | `get_task` (somente leitura), `cancel_task` (destrutivo / idempotente) | Acompanhamento e cancelamento |
+| **Marca d'água e visibilidade** | `get_my_settings` (somente leitura), `set_watermark`, `set_visibility` | Grátis (OAuth / API Key); configuração da conta, a mesma do site; só membros podem desativar a marca d'água ou criar em privado |
 
 ---
 
@@ -357,6 +358,7 @@ Todas as 18 ferramentas incluem as 4 anotações MCP padrão (`readOnlyHint`, `d
 - **Permissões OAuth 2.1:** apenas `tasks:create`, `tasks:read` e `billing:read`.
 - **Limite de upload:** 10 MB em base64 (`upload_image` / `upload_media`), ou qualquer URL HTTPS pública para arquivos maiores.
 - **Suporte:** `support@kusart.com` · [Termos](https://kusart.com/terms) · [Privacidade](https://kusart.com/privacy)
+- **Marca d'água e visibilidade:** resultados criados pelo MCP recebem por padrão a marca d'água da Kusart e, com OAuth, também são públicos por padrão (podem aparecer na comunidade Kusart). Os dois seguem as configurações da conta, as mesmas do site; só membros podem desativar a marca d'água ou manter os resultados privados (`set_watermark` / `set_visibility`), e `get_my_settings` mostra o que vai valer. Com API Key, os resultados só são públicos quando a solicitação pede isso; chamadas diretas à API REST (fora do MCP) só recebem marca d'água com `watermark: true`.
 
 ## Licença
 
