@@ -7,7 +7,7 @@
 无需本地显卡或部署模型，直接在 **Claude**、**ChatGPT / Codex**、**Gemini**、**DeepSeek**、**Grok**、**Cursor**、**VS Code** 与 **Windsurf** 中生成二次元插画、原创角色（OC）、表情包贴纸、局部重绘（Inpaint）、4 倍超分放大与 AI 动漫视频。
 
 [![Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP-6366f1)](https://modelcontextprotocol.io)
-[![Tools](https://img.shields.io/badge/MCP%20Tools-18%20Annotated-10b981)](#5-完整工具参考18-个工具)
+[![Tools](https://img.shields.io/badge/MCP%20Tools-21%20Annotated-10b981)](#5-完整工具参考21-个工具)
 [![Models](https://img.shields.io/badge/Live%20Models-17%20Image%20%26%20Video-f59e0b)](#1-核心能力与在线模型矩阵)
 [![Auth](https://img.shields.io/badge/Auth-OAuth%202.1%20%7C%20API%20Key-0ea5e9)](#2-鉴权方式与-api-key-申请指引)
 [![License](https://img.shields.io/badge/License-MIT-64748b)](../LICENSE)
@@ -28,7 +28,7 @@
 2. [鉴权方式与 API Key 申请指引](#2-鉴权方式与-api-key-申请指引)
 3. [各主流模型与客户端快速接入（点击展开）](#3-各主流模型与客户端快速接入点击展开)
 4. [使用方式：完整工作流与对话示例](#4-使用方式完整工作流与对话示例)
-5. [完整工具参考（18 个工具）](#5-完整工具参考18-个工具)
+5. [完整工具参考（21 个工具）](#5-完整工具参考21-个工具)
 6. [自发现端点与相关生态](#6-自发现端点与相关生态)
 7. [安全机制、消费上限与常见问题](#7-安全机制消费上限与常见问题)
 
@@ -399,9 +399,9 @@ xAI Responses API 支持在 `tools` 数组中直接挂载远程 MCP 服务：
 
 ---
 
-## 5. 完整工具参考（18 个工具）
+## 5. 完整工具参考（21 个工具）
 
-全部 18 个工具均声明完整的 MCP `annotations`（`readOnlyHint`、`destructiveHint`、`idempotentHint`、`openWorldHint`），客户端可清晰区分只读查询与扣费/取消操作。
+全部 21 个工具均声明完整的 MCP `annotations`（`readOnlyHint`、`destructiveHint`、`idempotentHint`、`openWorldHint`），客户端可清晰区分只读查询与扣费/取消操作。
 
 ### 5.1 目录查询、报价与余额（只读 · 免费）
 
@@ -441,6 +441,16 @@ xAI Responses API 支持在 `tools` 数组中直接挂载远程 MCP 服务：
 | `get_task` | 轮询任务进度、获取高清图/视频原链接、缩略图与后续操作建议 | 只读 · 免费 |
 | `cancel_task` | 取消排队中或运行中的任务 | 破坏性 · 幂等 |
 
+### 5.5 水印与公开设置
+
+按 Kusart 账号保存，和 Kusart 网站用的是同一份设置。
+
+| 工具名 | 用途 | 鉴权与费用 |
+| --- | --- | --- |
+| `get_my_settings` | 查看之后生成的作品会不会加 Kusart 水印、会不会公开、有没有防复制保护，以及账号能改哪些 | OAuth / API Key · 只读 · 免费 |
+| `set_watermark` | 保存之后生成的作品要不要加水印（只有会员能去掉水印） | OAuth / API Key · 免费 |
+| `set_visibility` | 保存之后生成的作品公开还是私密（只有会员能设为私密） | OAuth / API Key · 免费 |
+
 ---
 
 ## 6. 自发现端点与相关生态
@@ -471,6 +481,8 @@ xAI Responses API 支持在 `tools` 数组中直接挂载远程 MCP 服务：
   `upload_image` 与 `upload_media` 支持最大 **10 MB** 的 base64 上传；更大的图片/视频/音频文件可直接传入公开 HTTPS URL。
 - **技术支持与商业额度合作**
   访问 [kusart.com/api-for-business](https://kusart.com/api-for-business) 或发邮件至 `support@kusart.com`。服务条款：[kusart.com/terms](https://kusart.com/terms) · 隐私政策：[kusart.com/privacy](https://kusart.com/privacy)。
+- **生成的作品会加水印吗？会公开吗？**
+  通过 MCP 生成的作品默认加 Kusart 水印；用 OAuth 登录时默认也是公开的（可能出现在 Kusart 社区）。两项都按 Kusart 账号设置走，和网站用的是同一份。只有会员能去掉水印或设为私密，可以用 `set_watermark` / `set_visibility`，也可以在 kusart.com 的账号页改；实际会怎样用 `get_my_settings` 查看，`create_task` 的结果里也有 `applied_settings`。用 API Key 连接时，只有请求里明确要求才会公开。不经过 MCP、直接调用 REST API 时，不传 `watermark: true` 就不加水印。
 
 ## 开源协议
 

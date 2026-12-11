@@ -7,7 +7,7 @@
 Genera ilustraciones anime, personajes originales (OC), stickers, retoques locales (inpainting), ampliaciones 4× y videos anime con IA directamente desde **Claude**, **ChatGPT / Codex**, **Gemini**, **DeepSeek**, **Grok**, **Cursor**, **VS Code** y **Windsurf** — sin GPU local ni instalación de modelos.
 
 [![Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP-6366f1)](https://modelcontextprotocol.io)
-[![Tools](https://img.shields.io/badge/MCP%20Tools-18%20Annotated-10b981)](#5-referencia-completa-de-18-herramientas)
+[![Tools](https://img.shields.io/badge/MCP%20Tools-21%20Annotated-10b981)](#5-referencia-completa-de-21-herramientas)
 [![Models](https://img.shields.io/badge/Live%20Models-17%20Image%20%26%20Video-f59e0b)](#1-capacidades-principales-y-catálogo-de-modelos)
 [![Auth](https://img.shields.io/badge/Auth-OAuth%202.1%20%7C%20API%20Key-0ea5e9)](#2-autenticación-y-cómo-obtener-una-api-key)
 [![License](https://img.shields.io/badge/License-MIT-64748b)](../LICENSE)
@@ -28,7 +28,7 @@ Genera ilustraciones anime, personajes originales (OC), stickers, retoques local
 2. [Autenticación y cómo obtener una API Key](#2-autenticación-y-cómo-obtener-una-api-key)
 3. [Conexión rápida por modelo de IA y cliente](#3-conexión-rápida-por-modelo-de-ia-y-cliente)
 4. [Cómo usarlo: flujo de trabajo y ejemplos de prompts](#4-cómo-usarlo-flujo-de-trabajo-y-ejemplos-de-prompts)
-5. [Referencia completa de 18 herramientas](#5-referencia-completa-de-18-herramientas)
+5. [Referencia completa de 21 herramientas](#5-referencia-completa-de-21-herramientas)
 6. [Endpoints de descubrimiento y ecosistema](#6-endpoints-de-descubrimiento-y-ecosistema)
 7. [Seguridad, límites de gasto y preguntas frecuentes](#7-seguridad-límites-de-gasto-y-preguntas-frecuentes)
 
@@ -326,9 +326,9 @@ Solicitud en lenguaje natural
 
 ---
 
-## 5. Referencia completa de 18 herramientas
+## 5. Referencia completa de 21 herramientas
 
-Las 18 herramientas declaran las 4 anotaciones estándar MCP (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`).
+Las 21 herramientas declaran las 4 anotaciones estándar MCP (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`).
 
 | Módulo | Herramientas | Acceso y costo |
 | --- | --- | --- |
@@ -336,6 +336,7 @@ Las 18 herramientas declaran las 4 anotaciones estándar MCP (`readOnlyHint`, `d
 | **Selectores visuales y prompts** | `pick_style`, `pick_lora`, `pick_template`, `pick_dance_template`, `pick_my_image` (**solo OAuth**), `pick_inpaint_area`, `enhance_prompt` | Gratis (`enhance_prompt`: gratis OAuth / 1 crédito API Key) |
 | **Generación y medios** | `create_task` (`kusa-dance` solo OAuth), `compare_models`, `upload_image`, `upload_media` | Generaciones con cotización previa; cargas gratis ≤ 10 MB |
 | **Control de tareas** | `get_task` (solo lectura), `cancel_task` (destructiva / idempotente) | Consulta de estado y cancelación |
+| **Marca de agua y visibilidad** | `get_my_settings` (solo lectura), `set_watermark`, `set_visibility` | Gratis (OAuth / API Key); ajuste de la cuenta, el mismo que en la web; solo los miembros pueden quitar la marca de agua o crear en privado |
 
 ---
 
@@ -357,6 +358,7 @@ Las 18 herramientas declaran las 4 anotaciones estándar MCP (`readOnlyHint`, `d
 - **Permisos OAuth 2.1:** solo `tasks:create`, `tasks:read` y `billing:read`.
 - **Límite de subida:** 10 MB en base64 (`upload_image` / `upload_media`), o cualquier URL HTTPS pública para archivos más grandes.
 - **Soporte:** `support@kusart.com` · [Términos](https://kusart.com/terms) · [Privacidad](https://kusart.com/privacy)
+- **Marca de agua y visibilidad:** los resultados creados con MCP llevan la marca de agua de Kusart de forma predeterminada y, con OAuth, también son públicos de forma predeterminada (pueden aparecer en la comunidad de Kusart). Ambos siguen los ajustes de la cuenta, los mismos que usa la web; solo los miembros pueden quitar la marca de agua o mantener los resultados privados (`set_watermark` / `set_visibility`), y `get_my_settings` muestra qué se aplicará. Con API Key, los resultados solo son públicos si la solicitud lo pide; las llamadas directas a la API REST (sin MCP) solo llevan marca de agua con `watermark: true`.
 
 ## Licencia
 

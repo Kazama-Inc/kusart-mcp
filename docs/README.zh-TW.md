@@ -7,7 +7,7 @@
 無需本地顯示卡或部署模型，直接在 **Claude**、**ChatGPT / Codex**、**Gemini**、**DeepSeek**、**Grok**、**Cursor**、**VS Code** 與 **Windsurf** 中生成二次元插畫、原創角色（OC）、表情貼圖、局部重繪（Inpaint）、4 倍超解析放大與 AI 動漫影片。
 
 [![Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP-6366f1)](https://modelcontextprotocol.io)
-[![Tools](https://img.shields.io/badge/MCP%20Tools-18%20Annotated-10b981)](#5-完整工具參考18-個工具)
+[![Tools](https://img.shields.io/badge/MCP%20Tools-21%20Annotated-10b981)](#5-完整工具參考21-個工具)
 [![Models](https://img.shields.io/badge/Live%20Models-17%20Image%20%26%20Video-f59e0b)](#1-核心能力與線上模型矩陣)
 [![Auth](https://img.shields.io/badge/Auth-OAuth%202.1%20%7C%20API%20Key-0ea5e9)](#2-驗證方式與-api-key-申請指引)
 [![License](https://img.shields.io/badge/License-MIT-64748b)](../LICENSE)
@@ -28,7 +28,7 @@
 2. [驗證方式與 API Key 申請指引](#2-驗證方式與-api-key-申請指引)
 3. [各大模型與用戶端快速連線（點擊展開）](#3-各大模型與用戶端快速連線點擊展開)
 4. [使用方式：完整流程與對話範例](#4-使用方式完整流程與對話範例)
-5. [完整工具參考（18 個工具）](#5-完整工具參考18-個工具)
+5. [完整工具參考（21 個工具）](#5-完整工具參考21-個工具)
 6. [自動發現端點與相關生態](#6-自動發現端點與相關生態)
 7. [安全機制、消費上限與常見問題](#7-安全機制消費上限與常見問題)
 
@@ -379,9 +379,9 @@ claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp \
 
 ---
 
-## 5. 完整工具參考（18 個工具）
+## 5. 完整工具參考（21 個工具）
 
-所有 18 個工具皆具備完整 MCP `annotations`（`readOnlyHint`、`destructiveHint`、`idempotentHint`、`openWorldHint`）。
+所有 21 個工具皆具備完整 MCP `annotations`（`readOnlyHint`、`destructiveHint`、`idempotentHint`、`openWorldHint`）。
 
 ### 5.1 目錄查詢、報價與餘額（唯讀 · 免費）
 
@@ -421,6 +421,16 @@ claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp \
 | `get_task` | 查詢進度、高解析圖/影片網址與後續操作建議 | 唯讀 · 免費 |
 | `cancel_task` | 取消排隊中或執行中的任務 | 破壞性 · 冪等 |
 
+### 5.5 水印與公開設置
+
+按 Kusart 賬號保存，和 Kusart 網站用的是同一份設置。
+
+| 工具名稱 | 用途 | 驗證與費用 |
+| --- | --- | --- |
+| `get_my_settings` | 查看之後生成的作品會不會加 Kusart 水印、會不會公開、有沒有防複製保護，以及賬號能改哪些 | OAuth / API Key · 唯讀 · 免費 |
+| `set_watermark` | 保存之後生成的作品要不要加水印（只有會員能去掉水印） | OAuth / API Key · 免費 |
+| `set_visibility` | 保存之後生成的作品公開還是私密（只有會員能設為私密） | OAuth / API Key · 免費 |
+
 ---
 
 ## 6. 自動發現端點與相關生態
@@ -446,6 +456,8 @@ claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp \
 - **為何 `kusa-dance` 與 `pick_my_image` 需 OAuth 登入？** 此兩項工具存取個人作品庫或個人積分錢包，不支援 B 端 API Key。
 - **檔案上傳大小限制？** `upload_image` / `upload_media` 支援最大 **10 MB** base64 上傳；更大檔案請直接提供公開 HTTPS 網址。
 - **支援與聯繫：** [kusart.com/api-for-business](https://kusart.com/api-for-business) · `support@kusart.com` · [服務條款](https://kusart.com/terms) · [隱私政策](https://kusart.com/privacy)。
+- **生成的作品會加水印嗎？會公開嗎？**
+  透過 MCP 生成的作品默認加 Kusart 水印；用 OAuth 登錄時默認也是公開的（可能出現在 Kusart 社區）。兩項都按 Kusart 賬號設置走，和網站用的是同一份。只有會員能去掉水印或設為私密，可以用 `set_watermark` / `set_visibility`，也可以在 kusart.com 的賬號頁改；實際會怎樣用 `get_my_settings` 查看，`create_task` 的結果裡也有 `applied_settings`。用 API Key 連接時，只有請求裡明確要求才會公開。不經過 MCP、直接調用 REST API 時，不傳 `watermark: true` 就不加水印。
 
 ## 授權條款
 

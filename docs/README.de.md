@@ -7,7 +7,7 @@
 Erstelle Anime-Illustrationen, Original Characters (OCs), Sticker, lokales Inpainting, 4×-Upscaling und KI-Anime-Videos direkt in **Claude**, **ChatGPT / Codex**, **Gemini**, **DeepSeek**, **Grok**, **Cursor**, **VS Code** und **Windsurf** — ohne lokale GPU oder Modellinstallation.
 
 [![Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP-6366f1)](https://modelcontextprotocol.io)
-[![Tools](https://img.shields.io/badge/MCP%20Tools-18%20Annotated-10b981)](#5-vollständige-tool-referenz-18-tools)
+[![Tools](https://img.shields.io/badge/MCP%20Tools-21%20Annotated-10b981)](#5-vollständige-tool-referenz-21-tools)
 [![Models](https://img.shields.io/badge/Live%20Models-17%20Image%20%26%20Video-f59e0b)](#1-kernfunktionen-und-modellmatrix)
 [![Auth](https://img.shields.io/badge/Auth-OAuth%202.1%20%7C%20API%20Key-0ea5e9)](#2-authentifizierung-und-api-key-erstellen)
 [![License](https://img.shields.io/badge/License-MIT-64748b)](../LICENSE)
@@ -28,7 +28,7 @@ Erstelle Anime-Illustrationen, Original Characters (OCs), Sticker, lokales Inpai
 2. [Authentifizierung und API-Key erstellen](#2-authentifizierung-und-api-key-erstellen)
 3. [Schnellverbindung nach KI-Modell und Client](#3-schnellverbindung-nach-ki-modell-und-client)
 4. [Anwendung: Workflow und Prompt-Beispiele](#4-anwendung-workflow-und-prompt-beispiele)
-5. [Vollständige Tool-Referenz (18 Tools)](#5-vollständige-tool-referenz-18-tools)
+5. [Vollständige Tool-Referenz (21 Tools)](#5-vollständige-tool-referenz-21-tools)
 6. [Discovery-Endpunkte und Ökosystem](#6-discovery-endpunkte-und-ökosystem)
 7. [Sicherheit, Ausgabenlimits und FAQ](#7-sicherheit-ausgabenlimits-und-faq)
 
@@ -326,9 +326,9 @@ Anfrage in natürlicher Sprache
 
 ---
 
-## 5. Vollständige Tool-Referenz (18 Tools)
+## 5. Vollständige Tool-Referenz (21 Tools)
 
-Alle 18 Tools deklarieren die 4 Standard-MCP-Annotationen (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`).
+Alle 21 Tools deklarieren die 4 Standard-MCP-Annotationen (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`).
 
 | Modul | Tools | Zugang & Kosten |
 | --- | --- | --- |
@@ -336,6 +336,7 @@ Alle 18 Tools deklarieren die 4 Standard-MCP-Annotationen (`readOnlyHint`, `dest
 | **Visuelle Picker & Prompts** | `pick_style`, `pick_lora`, `pick_template`, `pick_dance_template`, `pick_my_image` (**nur OAuth**), `pick_inpaint_area`, `enhance_prompt` | Kostenlos (`enhance_prompt`: gratis OAuth / 1 Credit API-Key) |
 | **Generierung & Medien-Upload** | `create_task` (`kusa-dance` nur OAuth), `compare_models`, `upload_image`, `upload_media` | Kostenpflichtig nach Kalkulation; Uploads gratis ≤ 10 MB |
 | **Task-Steuerung** | `get_task` (nur Lesen), `cancel_task` (destruktiv / idempotent) | Fortschritt abfragen & abbrechen |
+| **Wasserzeichen & Sichtbarkeit** | `get_my_settings` (nur Lesen), `set_watermark`, `set_visibility` | Kostenlos (OAuth / API-Key); Kontoeinstellung wie auf der Website, nur Mitglieder können das Wasserzeichen abschalten oder privat erstellen |
 
 ---
 
@@ -357,6 +358,7 @@ Alle 18 Tools deklarieren die 4 Standard-MCP-Annotationen (`readOnlyHint`, `dest
 - **OAuth-2.1-Berechtigungen:** nur `tasks:create`, `tasks:read` und `billing:read`.
 - **Upload-Limit:** 10 MB per Base64 (`upload_image` / `upload_media`); für größere Dateien einfach eine öffentliche HTTPS-URL übergeben.
 - **Support:** `support@kusart.com` · [AGB](https://kusart.com/terms) · [Datenschutz](https://kusart.com/privacy)
+- **Wasserzeichen und Sichtbarkeit:** Über MCP erstellte Ergebnisse bekommen standardmäßig das Kusart-Wasserzeichen und sind mit OAuth standardmäßig öffentlich (sie können in der Kusart-Community erscheinen). Beides folgt den Kontoeinstellungen, denselben wie auf der Website; nur Mitglieder können das Wasserzeichen abschalten oder Ergebnisse privat halten (`set_watermark` / `set_visibility`), `get_my_settings` zeigt, was gilt. Mit API-Key sind Ergebnisse nur öffentlich, wenn die Anfrage es verlangt; direkte REST-API-Aufrufe (ohne MCP) bekommen nur mit `watermark: true` ein Wasserzeichen.
 
 ## Lizenz
 
