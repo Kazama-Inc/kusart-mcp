@@ -7,7 +7,7 @@
 로컬 GPU나 모델 설치 없이 **Claude**, **ChatGPT / Codex**, **Gemini**, **DeepSeek**, **Grok**, **Cursor**, **VS Code**, **Windsurf**에서 바로 애니메이션 일러스트, 오리지널 캐릭터(OC), 이모티콘 스티커, 부분 수정(인페인트), 4배 업스케일, AI 애니메이션 영상을 생성하세요.
 
 [![Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP-6366f1)](https://modelcontextprotocol.io)
-[![Tools](https://img.shields.io/badge/MCP%20Tools-21%20Annotated-10b981)](#5-전체-도구-레퍼런스-21개)
+[![Tools](https://img.shields.io/badge/MCP%20Tools-22%20Annotated-10b981)](#5-전체-도구-레퍼런스-22개)
 [![Models](https://img.shields.io/badge/Live%20Models-17%20Image%20%26%20Video-f59e0b)](#1-핵심-기능-및-모델-매트릭스)
 [![Auth](https://img.shields.io/badge/Auth-OAuth%202.1%20%7C%20API%20Key-0ea5e9)](#2-인증-방식-및-api-키-발급-가이드)
 [![License](https://img.shields.io/badge/License-MIT-64748b)](../LICENSE)
@@ -28,7 +28,7 @@
 2. [인증 방식 및 API 키 발급 가이드](#2-인증-방식-및-api-키-발급-가이드)
 3. [AI 모델·클라이언트별 빠른 연결 (클릭하여 펼치기)](#3-ai-모델클라이언트별-빠른-연결-클릭하여-펼치기)
 4. [사용법: 워크플로우 및 프롬프트 예시](#4-사용법-워크플로우-및-프롬프트-예시)
-5. [전체 도구 레퍼런스 (21개)](#5-전체-도구-레퍼런스-21개)
+5. [전체 도구 레퍼런스 (22개)](#5-전체-도구-레퍼런스-22개)
 6. [자동 탐색 엔드포인트 및 생태계](#6-자동-탐색-엔드포인트-및-생태계)
 7. [보안, 지출 한도 및 FAQ](#7-보안-지출-한도-및-faq)
 
@@ -54,14 +54,14 @@ Kusart MCP는 단순한 이미지 생성 래퍼가 아닌, 완성형 애니메�
 | **이미지** | Kusa-XL | `kusa-xl` | 클래식 애니메이션 일러스트, 159종 화풍, img2img |
 | **이미지** | Niji Journey v7 | `kusa-niji` | 고미학 일러스트, 1회 4장 생성, 스타일 레퍼런스 |
 | **이미지** | Kusa-Mix | `kusa-mix` | 범용 이미지 생성 및 편집 |
-| **이미지** | GPT Image | `kusa-canvas` | 포스터·레이아웃·캐릭터 카드·UI용 선명한 텍스트 렌더링 |
+| **이미지** | GPT Image | `kusa-canvas` | **GPT Image 2.6**(`gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`) 포함, 정교한 일러스트와 포스터·캐릭터 카드·UI용 선명한 텍스트 렌더링 |
 | **이미지** | Kusa-Easy | `kusa-easy` | 가중치 스타일 블렌딩, 수작업 느낌, 자연어 프롬프트 |
 | **이미지** | Kusa-Krea2 | `kusa-krea2` | 자연어 기반의 부드러운 회화풍 일러스트 |
 | **이미지** | Nano Banana | `kusa-flash` | 빠른 생성·편집 및 캐릭터 굿즈 스타일 변환 |
 | **이미지** | Nano Banana Pro | `image-pro` | 고정밀 플래그십 이미지 생성 및 복합 편집 |
 | **영상** | Seedance 2.0 | `kusa-video` | 이미지·영상·오디오 레퍼런스 기반 영상 및 오디오 출력 |
 | **영상** | MiniMax H3 | `kusa-motion` | 오디오가 포함된 풍부한 캐릭터 모션 영상 |
-| **영상** | Kusa-Dance | `kusa-dance` | 캐릭터 댄스·모션 전이 (720p / 1080p, OAuth 로그인 필요) |
+| **영상** | Kusa-Dance | `kusa-dance` | 캐릭터 댄스·모션 전이 (720p / 1080p, OAuth 및 API Key 지원) |
 | **영상** | Kusa-Unlimited | `kusa-unlimited` | 시작/끝 프레임 제어가 가능한 특화 img2vid |
 | **편집/도구** | OC Editor | `oc-editor` | 캐릭터 일관성을 유지하며 의상·포즈·배경·표정 편집 |
 | **편집/도구** | Emoji Workshop | `emoji-workshop` | 캐릭터 이미지 + 이모지 1~3개로 표정 스티커 제작 |
@@ -78,7 +78,7 @@ Kusart MCP는 단순한 이미지 생성 래퍼가 아닌, 완성형 애니메�
 | **추천 환경** | Claude, Cursor, Codex, Gemini CLI | Grok API, DeepSeek 클라이언트, 자동화 스크립트, CI |
 | **과금 기준** | 개인 계정/멤버십 요금 | 표준 API 요금 (전용 할당량 풀 또는 개인 크레딧 차감) |
 | **한도 관리** | [연결된 앱](https://kusart.com/account/connected-apps)에서 건당/일일 한도 설정 및 즉시 해제 | [API 키 콘솔](https://kusart.com/api-for-business/keys)에서 발급·비활성화·교체 |
-| **개인 기능** | `pick_my_image`, 개인 LoRA, `kusa-dance`, 무료 `enhance_prompt` 지원 | 공개 모델/LoRA 지원 (`enhance_prompt` 1크레딧, `pick_my_image`/`kusa-dance`는 OAuth 전용) |
+| **개인 기능** | `pick_my_image`, 개인 LoRA, 무료 `enhance_prompt`, 전체 17개 모델 지원 | `kusa-dance` 포함 전체 17개 모델/공개 LoRA 지원 (`enhance_prompt` 1크레딧, `pick_my_image`와 개인 LoRA는 OAuth 전용) |
 
 ### Kusart API 키 발급 방법 (5단계)
 
@@ -375,9 +375,9 @@ LLM 공급자를 Grok으로 선택하고 아래 Streamable HTTP 서버를 추가
 
 ---
 
-## 5. 전체 도구 레퍼런스 (21개)
+## 5. 전체 도구 레퍼런스 (22개)
 
-모든 21개 도구에는 표준 MCP `annotations`(`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`)가 선언되어 있습니다.
+모든 22개 도구에는 표준 MCP `annotations`(`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`)가 선언되어 있습니다.
 
 ### 5.1 탐색·견적·잔액 (읽기 전용 · 무료)
 
@@ -405,7 +405,7 @@ LLM 공급자를 Grok으로 선택하고 아래 Streamable HTTP 서버를 추가
 
 | 도구명 | 설명 | 인증 및 비용 |
 | --- | --- | --- |
-| `create_task` | 확정된 파라미터로 이미지·편집·스티커·업스케일·영상 작업 생성 | OAuth / API Key (`kusa-dance` OAuth 전용) · 유료 |
+| `create_task` | 확정된 파라미터로 이미지·편집·스티커·업스케일·영상 작업 생성 | OAuth / API Key · 유료 |
 | `compare_models` | 동일 프롬프트로 2~4개 모델 최저가 나란히 비교 (사전 견적 필수) | OAuth / API Key · 유료 |
 | `upload_image` | 로컬 이미지(JPG/PNG/WebP/GIF, 최대 10MB) 업로드 후 공개 URL 반환 | OAuth / API Key · 무료 |
 | `upload_media` | 로컬 참조 영상(MP4/MOV)·오디오(최대 10MB) 업로드 | OAuth / API Key · 무료 |
@@ -417,15 +417,16 @@ LLM 공급자를 Grok으로 선택하고 아래 Streamable HTTP 서버를 추가
 | `get_task` | 진행 상태 조회, 고해상도 이미지/영상 URL 및 다음 단계 제안 반환 | 읽기 전용 · 무료 |
 | `cancel_task` | 대기 중이거나 실행 중인 작업 취소 | 파괴적 · 멱등 |
 
-### 5.5 워터마크 및 공개 설정
+### 5.5 워터마크, 공개 및 복사 방지 설정
 
 계정 단위 설정이며 Kusart 웹사이트와 같은 설정을 사용합니다.
 
 | 도구명 | 설명 | 인증 및 비용 |
 | --- | --- | --- |
-| `get_my_settings` | 앞으로 만드는 결과물에 Kusart 워터마크가 들어가는지, 공개되는지, 복사 방지가 걸리는지와 계정에서 바꿀 수 있는 항목 확인 | OAuth / API Key · 읽기 전용 · 무료 |
-| `set_watermark` | 앞으로 만드는 결과물에 워터마크를 넣을지 저장 (워터마크는 멤버만 끌 수 있음) | OAuth / API Key · 무료 |
-| `set_visibility` | 앞으로 만드는 결과물을 공개 또는 비공개로 저장 (비공개는 멤버만 가능) | OAuth / API Key · 무료 |
+| `get_my_settings` | 앞으로 만드는 결과물에 Kusart 워터마크가 들어가는지, 공개되는지, 복사 방지가 걸리는지와 계정에서 바꿀 수 있는 항목 확인 (멤버 또는 크레딧 팩 잔액 보유 시 워터마크 해제/비공개 가능) | OAuth / API Key · 읽기 전용 · 무료 |
+| `set_watermark` | 앞으로 만드는 결과물에 워터마크를 넣을지 저장 (멤버 또는 크레딧 팩 잔액 보유 계정은 워터마크 해제 가능) | OAuth / API Key · 무료 |
+| `set_visibility` | 앞으로 만드는 결과물을 공개 또는 비공개로 저장 (멤버 또는 크레딧 팩 잔액 보유 계정은 비공개 가능) | OAuth / API Key · 무료 |
+| `set_copy_protection` | 앞으로 만드는 결과물에 복사 방지를 적용할지 저장 (모든 계정 이용 가능, 멤버십/크레딧 팩 불필요, API 키 연결 시 요청 파라미터만 적용) | OAuth / API Key · 무료 |
 
 ---
 
@@ -452,7 +453,7 @@ LLM 공급자를 Grok으로 선택하고 아래 Streamable HTTP 서버를 추가
 - **파일 업로드 제한은?** `upload_image` / `upload_media`는 최대 **10 MB** base64 업로드를 지원하며, 더 큰 파일은 공개 HTTPS URL을 직접 전달하면 됩니다.
 - **문의:** [kusart.com/api-for-business](https://kusart.com/api-for-business) · `support@kusart.com` · [이용약관](https://kusart.com/terms) · [개인정보 처리방침](https://kusart.com/privacy)
 - **결과물에 워터마크가 들어가나요? 공개되나요?**
-  MCP로 만든 결과물에는 기본적으로 Kusart 워터마크가 들어가고, OAuth로 로그인한 경우 기본적으로 공개됩니다 (Kusart 커뮤니티에 표시될 수 있음). 두 항목 모두 Kusart 계정 설정을 따르며 웹사이트와 같은 설정을 사용합니다. 워터마크를 끄거나 비공개로 하는 것은 멤버만 가능하며, `set_watermark` / `set_visibility` 또는 kusart.com 계정 페이지에서 바꿀 수 있습니다. 실제로 적용될 내용은 `get_my_settings`로 확인할 수 있고 `create_task` 결과에도 `applied_settings`가 포함됩니다. API 키로 연결한 경우에는 요청에서 지정할 때만 공개됩니다. MCP를 거치지 않고 REST API를 직접 호출하면 `watermark: true`를 보내지 않는 한 워터마크가 들어가지 않습니다.
+  MCP로 만든 결과물에는 기본적으로 Kusart 워터마크가 들어가고, OAuth로 로그인한 경우 기본적으로 공개됩니다 (Kusart 커뮤니티에 표시될 수 있음). 두 항목 모두 Kusart 계정 설정을 따르며 웹사이트와 같은 설정을 사용합니다. 멤버 또는 크레딧 팩 잔액이 있는 계정은 `set_watermark` / `set_visibility` 또는 kusart.com 계정 페이지에서 워터마크를 끄거나 비공개로 설정할 수 있습니다. 복사 방지(`set_copy_protection`)는 모든 계정에서 사용할 수 있습니다. 실제로 적용될 내용은 `get_my_settings`로 확인할 수 있고 `create_task` 결과에도 `applied_settings`가 포함됩니다. API 키로 연결한 경우에는 `is_public`과 `copy_protection`이 요청 파라미터에만 따릅니다. MCP를 거치지 않고 REST API를 직접 호출하면 `watermark: true`를 보내지 않는 한 워터마크가 들어가지 않습니다.
 
 ## 라이선스
 

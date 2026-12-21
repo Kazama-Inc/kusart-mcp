@@ -7,7 +7,7 @@
 Générez des illustrations anime, personnages originaux (OC), stickers, retouches locales (inpainting), agrandissements 4× et vidéos anime par IA directement depuis **Claude**, **ChatGPT / Codex**, **Gemini**, **DeepSeek**, **Grok**, **Cursor**, **VS Code** et **Windsurf** — sans GPU local ni installation de modèle.
 
 [![Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP-6366f1)](https://modelcontextprotocol.io)
-[![Tools](https://img.shields.io/badge/MCP%20Tools-21%20Annotated-10b981)](#5-référence-complète-des-21-outils)
+[![Tools](https://img.shields.io/badge/MCP%20Tools-22%20Annotated-10b981)](#5-référence-complète-des-22-outils)
 [![Models](https://img.shields.io/badge/Live%20Models-17%20Image%20%26%20Video-f59e0b)](#1-capacités-principales-et-catalogue-des-modèles)
 [![Auth](https://img.shields.io/badge/Auth-OAuth%202.1%20%7C%20API%20Key-0ea5e9)](#2-authentification-et-obtention-dune-clé-api)
 [![License](https://img.shields.io/badge/License-MIT-64748b)](../LICENSE)
@@ -28,7 +28,7 @@ Générez des illustrations anime, personnages originaux (OC), stickers, retouch
 2. [Authentification et obtention d'une clé API](#2-authentification-et-obtention-dune-clé-api)
 3. [Connexion rapide par modèle IA et client](#3-connexion-rapide-par-modèle-ia-et-client)
 4. [Mode d'emploi : workflow et exemples de prompts](#4-mode-demploi--workflow-et-exemples-de-prompts)
-5. [Référence complète des 21 outils](#5-référence-complète-des-21-outils)
+5. [Référence complète des 22 outils](#5-référence-complète-des-22-outils)
 6. [Endpoints de découverte et écosystème](#6-endpoints-de-découverte-et-écosystème)
 7. [Sécurité, plafonds de dépenses et FAQ](#7-sécurité-plafonds-de-dépenses-et-faq)
 
@@ -54,14 +54,14 @@ Consultez `list_models` ou [kusart.com/api-for-business/models](https://kusart.c
 | **Image** | Kusa-XL | `kusa-xl` | Illustration anime classique, 159 styles et image-to-image |
 | **Image** | Niji Journey v7 | `kusa-niji` | Illustrations haute esthétique, 4 images par exécution |
 | **Image** | Kusa-Mix | `kusa-mix` | Génération et édition d'images polyvalentes |
-| **Image** | GPT Image | `kusa-canvas` | Lettrage net pour affiches, mises en page, cartes OC et UI |
+| **Image** | GPT Image | `kusa-canvas` | Inclut **GPT Image 2.6** (`gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`) pour illustrations soignées et lettrage net sur affiches, cartes OC et UI |
 | **Image** | Kusa-Easy | `kusa-easy` | Mélange pondéré de styles, rendu peint à la main, langage naturel |
 | **Image** | Kusa-Krea2 | `kusa-krea2` | Illustrations douces et picturales en langage naturel |
 | **Image** | Nano Banana | `kusa-flash` | Génération rapide, édition et styles produits dérivés |
 | **Image** | Nano Banana Pro | `image-pro` | Modèle phare haute précision et édition complexe |
 | **Vidéo** | Seedance 2.0 | `kusa-video` | Vidéo guidée par références image, vidéo et audio avec son |
 | **Vidéo** | MiniMax H3 | `kusa-motion` | Mouvement expressif de personnage avec audio synchronisé |
-| **Vidéo** | Kusa-Dance | `kusa-dance` | Danse et transfert de mouvement (720p / 1080p ; OAuth requis) |
+| **Vidéo** | Kusa-Dance | `kusa-dance` | Danse et transfert de mouvement (720p / 1080p ; OAuth et clé API) |
 | **Vidéo** | Kusa-Unlimited | `kusa-unlimited` | Image-to-video spécialisé avec première et dernière image |
 | **Édition** | OC Editor | `oc-editor` | Modifie tenue, pose, décor ou expression en gardant le personnage |
 | **Édition** | Emoji Workshop | `emoji-workshop` | Génère des stickers à partir d'un personnage + 1 à 3 emojis |
@@ -78,7 +78,7 @@ Consultez `list_models` ou [kusart.com/api-for-business/models](https://kusart.c
 | **Idéal pour** | Claude, Cursor, Codex, Gemini CLI | API Grok, clients DeepSeek, scripts, CI et automatisation |
 | **Tarification** | Tarif membre / compte personnel | Tarif API standard (quota dédié ou crédits du compte) |
 | **Contrôle des coûts** | Plafonds par tâche et quotidiens sur [Connected Apps](https://kusart.com/account/connected-apps) | Création, désactivation et rotation sur [API Keys](https://kusart.com/api-for-business/keys) |
-| **Fonctions perso** | Active `pick_my_image`, LoRA personnels, `kusa-dance`, `enhance_prompt` gratuit | Modèles et LoRA publics (`enhance_prompt` : 1 crédit ; `pick_my_image`/`kusa-dance` : OAuth seul) |
+| **Fonctions perso** | Active `pick_my_image`, LoRA personnels, `enhance_prompt` gratuit et les 17 modèles | Les 17 modèles dont `kusa-dance` et LoRA publics (`enhance_prompt` : 1 crédit ; `pick_my_image` et LoRA personnels : OAuth seul) |
 
 ### Obtenir une clé API Kusart en 5 étapes
 
@@ -327,7 +327,7 @@ Demande en langage naturel
 
 ---
 
-## 5. Référence complète des 21 outils
+## 5. Référence complète des 22 outils
 
 Tous les outils déclarent les 4 annotations MCP standard (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`).
 
@@ -335,9 +335,9 @@ Tous les outils déclarent les 4 annotations MCP standard (`readOnlyHint`, `dest
 | --- | --- | --- |
 | **Découverte, devis et solde** | `list_models`, `get_model`, `list_styles`, `prepare_task`, `get_balance` | Lecture seule · Gratuit (OAuth / API Key) |
 | **Sélecteurs visuels et prompt** | `pick_style`, `pick_lora`, `pick_template`, `pick_dance_template`, `pick_my_image` (**OAuth seul**), `pick_inpaint_area`, `enhance_prompt` | Gratuit (`enhance_prompt` : gratuit OAuth / 1 crédit API Key) |
-| **Génération et médias** | `create_task` (`kusa-dance` OAuth seul), `compare_models`, `upload_image`, `upload_media` | Générations facturées après devis ; uploads gratuits ≤ 10 Mo |
+| **Génération et médias** | `create_task`, `compare_models`, `upload_image`, `upload_media` | Générations facturées après devis ; uploads gratuits ≤ 10 Mo |
 | **Contrôle des tâches** | `get_task` (lecture seule), `cancel_task` (destructif / idempotent) | Suivi des résultats et annulation |
-| **Filigrane et visibilité** | `get_my_settings` (lecture seule), `set_watermark`, `set_visibility` | Gratuit (OAuth / clé API) ; réglage du compte, le même que sur le site ; seuls les membres peuvent retirer le filigrane ou créer en privé |
+| **Filigrane, visibilité et protection** | `get_my_settings` (lecture seule), `set_watermark`, `set_visibility`, `set_copy_protection` | Gratuit (OAuth / clé API) ; les membres ou comptes avec solde de pack de crédits peuvent retirer le filigrane ou créer en privé ; `set_copy_protection` ouvert à tous les comptes |
 
 ---
 
@@ -359,7 +359,7 @@ Tous les outils déclarent les 4 annotations MCP standard (`readOnlyHint`, `dest
 - **Scopes OAuth 2.1 :** uniquement `tasks:create`, `tasks:read`, `billing:read`.
 - **Limite d'upload :** 10 Mo en base64 (`upload_image` / `upload_media`), ou toute URL HTTPS publique pour les fichiers plus lourds.
 - **Support :** `support@kusart.com` · [CGU](https://kusart.com/terms) · [Confidentialité](https://kusart.com/privacy)
-- **Filigrane et visibilité :** les résultats créés via MCP reçoivent par défaut le filigrane Kusart et, avec OAuth, sont aussi publics par défaut (ils peuvent apparaître dans la communauté Kusart). Les deux suivent les réglages du compte, les mêmes que sur le site ; seuls les membres peuvent retirer le filigrane ou garder leurs résultats privés (`set_watermark` / `set_visibility`), et `get_my_settings` indique ce qui s'appliquera. Avec une clé API, les résultats ne sont publics que si la requête le demande ; les appels directs à l'API REST (hors MCP) n'ont un filigrane qu'avec `watermark: true`.
+- **Filigrane et visibilité :** les résultats créés via MCP reçoivent par défaut le filigrane Kusart et, avec OAuth, sont aussi publics par défaut (ils peuvent apparaître dans la communauté Kusart). Les deux suivent les réglages du compte, les mêmes que sur le site ; les membres ainsi que les comptes disposant d'un solde de pack de crédits peuvent retirer le filigrane ou garder leurs résultats privés (`set_watermark` / `set_visibility`), tandis que `set_copy_protection` est disponible pour tous les comptes ; `get_my_settings` indique ce qui s'appliquera. Avec une clé API, `is_public` et `copy_protection` suivent uniquement la requête ; les appels directs à l'API REST (hors MCP) n'ont un filigrane qu'avec `watermark: true`.
 
 ## Licence
 

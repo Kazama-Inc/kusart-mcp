@@ -4,10 +4,10 @@
 
 **Official Remote Model Context Protocol (MCP) Server for [Kusart](https://kusart.com)**
 
-Generate anime illustrations, original characters (OCs), stickers, localized inpainting edits, 4× upscales, and AI anime videos directly inside **Claude**, **ChatGPT / Codex**, **Gemini**, **DeepSeek**, **Grok**, **Cursor**, **VS Code**, and **Windsurf** — with zero local GPU or model installation.
+Generate anime illustrations, original characters (OCs), stickers, localized inpainting edits, 4× upscales, and AI anime videos directly inside **Claude**, **ChatGPT / Codex**, **Gemini**, **DeepSeek**, **Grok**, **Cursor**, **VS Code**, and **Windsurf**, with zero local GPU or model installation.
 
 [![Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP-6366f1)](https://modelcontextprotocol.io)
-[![Tools](https://img.shields.io/badge/MCP%20Tools-21%20Annotated-10b981)](#5-complete-tool-reference-21-tools)
+[![Tools](https://img.shields.io/badge/MCP%20Tools-22%20Annotated-10b981)](#5-complete-tool-reference-22-tools)
 [![Models](https://img.shields.io/badge/Live%20Models-17%20Image%20%26%20Video-f59e0b)](#1-core-capabilities--model-matrix)
 [![Auth](https://img.shields.io/badge/Auth-OAuth%202.1%20%7C%20API%20Key-0ea5e9)](#2-authentication--how-to-get-an-api-key)
 [![License](https://img.shields.io/badge/License-MIT-64748b)](LICENSE)
@@ -30,7 +30,7 @@ Generate anime illustrations, original characters (OCs), stickers, localized inp
 2. [Authentication & How to Get an API Key](#2-authentication--how-to-get-an-api-key)
 3. [Quick Connect by AI Model & Client](#3-quick-connect-by-ai-model--client)
 4. [How to Use: Workflow & Prompt Examples](#4-how-to-use-workflow--prompt-examples)
-5. [Complete Tool Reference (21 Tools)](#5-complete-tool-reference-21-tools)
+5. [Complete Tool Reference (22 Tools)](#5-complete-tool-reference-22-tools)
 6. [Discovery Endpoints & Ecosystem](#6-discovery-endpoints--ecosystem)
 7. [Security, Spending Controls & FAQ](#7-security-spending-controls--faq)
 
@@ -38,9 +38,9 @@ Generate anime illustrations, original characters (OCs), stickers, localized inp
 
 ## 1. Core Capabilities & Model Matrix
 
-Kusart MCP is built for complete anime & illustration production workflows — not a bare text-to-image wrapper:
+Kusart MCP is built for complete anime & illustration production workflows, not a bare text-to-image wrapper:
 
-- **Anime & Illustration Generation (9 Models):** Hundreds of curated anime art styles (303 styles in `Kusa-Anima`, 159 styles in `Kusa-XL`), personal & community character/style LoRAs, high-aesthetic illustration (`Niji Journey v7`), weighted style blending (`Kusa-Easy`), painterly illustration (`Kusa-Krea2`), crisp poster/UI typography (`GPT Image`), and fast/flagship editing (`Nano Banana` / `Nano Banana Pro` / `Kusa-Mix`).
+- **Anime & Illustration Generation (9 Models):** Hundreds of curated anime art styles (303 styles in `Kusa-Anima`, 159 styles in `Kusa-XL`), personal & community character/style LoRAs, high-aesthetic illustration (`Niji Journey v7`), weighted style blending (`Kusa-Easy`), painterly illustration (`Kusa-Krea2`), crisp poster/UI typography and refined scenes (`GPT Image`, including **GPT Image 2.6** `gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`), and fast/flagship editing (`Nano Banana` / `Nano Banana Pro` / `Kusa-Mix`).
 - **AI Video & Character Animation (4 Models):** Turn characters and illustrations into fluid anime video with audio (`Seedance 2.0`, `MiniMax H3`), drive characters with dance/motion templates at 720p/1080p (`Kusa-Dance`), or control first- and last-frame transitions (`Kusa-Unlimited`).
 - **Character Editing, Stickers, Inpainting & 4× Upscale (4 Models):** Change an OC's outfit, pose, expression, or background while preserving identity (`OC Editor`), convert any character into 1–3 expression stickers (`Emoji Workshop`), repaint only brush-masked regions (`Inpaint`), or enlarge images up to 4× for print (`Upscale`).
 - **Interactive Visual Pickers Inside Chat:** On MCP UI-capable hosts, Kusart renders clickable style galleries, LoRA pickers, video & dance template browsers, your personal Kusart gallery, a brush mask painter for inpainting, and side-by-side multi-model comparisons directly in chat. Text-only hosts automatically receive numbered preview sheets.
@@ -56,14 +56,14 @@ Query `list_models` or visit [kusart.com/api-for-business/models](https://kusart
 | **Image** | Kusa-XL | `kusa-xl` | Classic anime illustration, 159 art styles, and image-to-image |
 | **Image** | Niji Journey v7 | `kusa-niji` | High-aesthetic anime illustrations, 4 images per run, style references |
 | **Image** | Kusa-Mix | `kusa-mix` | All-purpose image generation & editing |
-| **Image** | GPT Image | `kusa-canvas` | Crisp lettering for posters, layouts, character cards, and UI artwork |
+| **Image** | GPT Image | `kusa-canvas` | Includes **GPT Image 2.6** (`gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`) for refined illustrations, crisp poster lettering, layouts, character cards, and UI artwork |
 | **Image** | Kusa-Easy | `kusa-easy` | Weighted style blending, hand-painted aesthetic, natural-language prompts |
 | **Image** | Kusa-Krea2 | `kusa-krea2` | Soft, painterly illustration from natural-language descriptions |
 | **Image** | Nano Banana | `kusa-flash` | Fast image generation, editing, and character merch transformations |
 | **Image** | Nano Banana Pro | `image-pro` | High-precision flagship image generation & complex editing |
 | **Video** | Seedance 2.0 | `kusa-video` | Image, video, and audio reference-driven video generation with audio output |
 | **Video** | MiniMax H3 | `kusa-motion` | Expressive character motion with synchronized audio |
-| **Video** | Kusa-Dance | `kusa-dance` | Character dance & motion transfer (720p / 1080p; requires OAuth sign-in) |
+| **Video** | Kusa-Dance | `kusa-dance` | Character dance & motion transfer (720p / 1080p; OAuth & API Key) |
 | **Video** | Kusa-Unlimited | `kusa-unlimited` | Specialized image-to-video with first- and last-frame control |
 | **Edit / Utility** | OC Editor | `oc-editor` | Edit outfit, pose, background, or expression while keeping character identity |
 | **Edit / Utility** | Emoji Workshop | `emoji-workshop` | Generate expression stickers from a character image + 1–3 emojis |
@@ -74,7 +74,7 @@ Query `list_models` or visit [kusart.com/api-for-business/models](https://kusart
 
 ## 2. Authentication & How to Get an API Key
 
-Kusart MCP supports two authentication modes — choose whichever fits your client:
+Kusart MCP supports two authentication modes. Choose whichever fits your client:
 
 | Feature | Method A: OAuth 2.1 Sign-In (Recommended) | Method B: Kusart API Key (`X-API-Key`) |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ Kusart MCP supports two authentication modes — choose whichever fits your clie
 | **Best For** | Claude, Cursor, Codex, Gemini CLI, personal creation | Grok API, DeepSeek clients, Gemini/Claude scripts, CI, team automation |
 | **Pricing** | Your account / member pricing | Standard API list pricing (dedicated quota pool or account credits) |
 | **Spending Controls** | Per-task & daily caps at [Connected Apps](https://kusart.com/account/connected-apps) | Manage, disable, or rotate keys at [API Keys](https://kusart.com/api-for-business/keys) |
-| **Personal Library & Dance** | Unlocks `pick_my_image`, personal LoRAs, `kusa-dance`, free `enhance_prompt` | Public LoRAs & models (`enhance_prompt`: 1 credit; `pick_my_image` & `kusa-dance` require OAuth) |
+| **Personal Library** | Unlocks `pick_my_image`, personal LoRAs, free `enhance_prompt`, plus all 17 models | All 17 models including `kusa-dance` & public LoRAs (`enhance_prompt`: 1 credit; `pick_my_image` & personal LoRAs require OAuth) |
 
 ### Step-by-Step: How to Get a Kusart API Key
 
@@ -106,7 +106,7 @@ Click any client panel below to expand its ready-to-paste configuration. *(GitHu
 | AI Model / Client | Transport | Recommended Auth | Jump |
 | --- | --- | --- | --- |
 | **Claude** (Web, Desktop, Claude Code) | Native Streamable HTTP | OAuth 2.1 or `X-API-Key` | Expand below |
-| **ChatGPT & OpenAI Codex** | Native Streamable HTTP / Responses API | OAuth 2.1 or `X-API-Key` | Expand below |
+| **ChatGPT & Codex** | Native Streamable HTTP / Responses API | OAuth 2.1 or `X-API-Key` | Expand below |
 | **Gemini** (Gemini CLI / Antigravity) | Native Streamable HTTP (`httpUrl`) | OAuth 2.1 or `X-API-Key` | Expand below |
 | **DeepSeek** (Cherry Studio / Cline / Claude Code) | Streamable HTTP via MCP Client | `X-API-Key` | Expand below |
 | **Grok (xAI)** (xAI Responses API / Clients) | Native Remote MCP (`type: "mcp"`) | `X-API-Key` | Expand below |
@@ -115,7 +115,7 @@ Click any client panel below to expand its ready-to-paste configuration. *(GitHu
 | **Any stdio-only MCP Client** | `mcp-remote` bridge | `X-API-Key` or OAuth | Expand below |
 
 <details open>
-<summary><strong>🟣 Claude — Claude Web, Claude Desktop & Claude Code</strong></summary>
+<summary><strong>🟣 Claude: Claude Web, Claude Desktop & Claude Code</strong></summary>
 
 #### Option 1: Claude Code CLI (One Command)
 ```bash
@@ -136,9 +136,9 @@ Run `/mcp` inside Claude Code to verify connection or sign in.
 </details>
 
 <details>
-<summary><strong>🟢 ChatGPT & OpenAI Codex</strong></summary>
+<summary><strong>🟢 ChatGPT & Codex</strong></summary>
 
-#### Option 1: OpenAI Codex CLI
+#### Option 1: Codex CLI
 ```bash
 codex mcp add kusart --url https://api.kusa.pics/api/go/mcp
 ```
@@ -153,7 +153,7 @@ http_headers = { "X-API-Key" = "YOUR_KUSART_API_KEY" }
 1. Open **Settings → Apps & Connectors → Create / Add MCP Server**.
 2. Enter `https://api.kusa.pics/api/go/mcp` and sign in via OAuth 2.1.
 
-#### Option 3: OpenAI Responses API (Remote MCP Tool)
+#### Option 3: Responses API (Remote MCP Tool)
 ```json
 {
   "model": "gpt-5",
@@ -174,7 +174,7 @@ http_headers = { "X-API-Key" = "YOUR_KUSART_API_KEY" }
 </details>
 
 <details>
-<summary><strong>🔵 Gemini — Gemini CLI & Google MCP Clients</strong></summary>
+<summary><strong>🔵 Gemini: Gemini CLI & Google MCP Clients</strong></summary>
 
 #### Option 1: Gemini CLI (One Command)
 ```bash
@@ -205,7 +205,7 @@ Restart Gemini CLI and type `/mcp` to confirm `kusart` is connected.
 </details>
 
 <details>
-<summary><strong>🐳 DeepSeek — Cherry Studio, Cline / Roo Code & Claude Code + DeepSeek API</strong></summary>
+<summary><strong>🐳 DeepSeek: Cherry Studio, Cline / Roo Code & Claude Code + DeepSeek API</strong></summary>
 
 DeepSeek's web chat does not natively host remote MCP connectors yet, so connect DeepSeek models to Kusart MCP through any MCP-enabled client using your DeepSeek API key + Kusart API key:
 
@@ -246,7 +246,7 @@ claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp \
 </details>
 
 <details>
-<summary><strong>⚫ Grok (xAI) — xAI Responses API Remote MCP & MCP Clients</strong></summary>
+<summary><strong>⚫ Grok (xAI): xAI Responses API Remote MCP & MCP Clients</strong></summary>
 
 #### Option 1: xAI API Native Remote MCP Tool
 xAI's Responses API supports Remote MCP servers natively inside the `tools` array:
@@ -377,33 +377,47 @@ User request
                           └─▶ get_task         (Poll full-resolution image/video URLs + next steps)
 ```
 
-### Real Prompts You Can Try Immediately
+### Copy & Paste to Try (3 Star Scenarios)
 
-1. **Anime Illustration with Interactive Style Picker**
-   > *"Let me pick a soft watercolor anime style in Kusa-Anima, quote a portrait of a silver-haired shrine maiden holding a lantern in the rain, and generate it once I confirm."*
+Paste any of these starter prompts into Claude, Cursor, or ChatGPT right after connecting:
+
+1. **Anime Character Portrait (`kusa-anima`)**
+   ```text
+   Use Kusart (kusa-anima) to pick a soft watercolor anime style and generate a 2:3 vertical portrait of a silver-haired shrine maiden holding a glowing paper lantern in the rain. Quote credits first.
+   ```
    - Calls: `pick_style` → `enhance_prompt` → `prepare_task` → `create_task` → `get_task`
 
-2. **Compare Multiple Models Side by Side**
-   > *"I'm not sure which model looks best for a cyberpunk catgirl café poster. Compare 3 suitable Kusart models side by side — show me the total price first."*
+2. **Refined Illustration & Crisp Typography (`gpt-image-2.6`)**
+   ```text
+   Use Kusart (kusa-canvas, gpt-image-2.6-sunburst) to illustrate a cozy sunset rooftop anime cafe scene with crisp Japanese signage and warm golden lighting. Quote credits first.
+   ```
+   - Calls: `prepare_task` → `create_task` → `get_task`
+
+3. **Character Dance Animation (`kusa-dance`)**
+   ```text
+   Use Kusart (kusa-dance) to browse dance motion templates with pick_dance_template and animate my character image into a smooth 720p dance clip. Quote credits first.
+   ```
+   - Calls: `pick_dance_template` → `prepare_task` → `create_task` → `get_task`
+
+### More Real Prompts You Can Try
+
+1. **Compare Multiple Models Side by Side**
+   > *"I'm not sure which model looks best for a cyberpunk catgirl café poster. Compare 3 suitable Kusart models side by side and show me the total price first."*
    - Calls: `compare_models` (quote first, then `confirm=true`)
 
-3. **Animate a Character into Video or Dance**
-   > *"Pick my latest character image from Kusart, let me browse dance templates, and animate her dancing in 1080p."*
-   - Calls: `pick_my_image` → `pick_dance_template` → `prepare_task` → `create_task` → `get_task`
-
-4. **Edit Outfit, Make Stickers, Inpaint & 4× Upscale**
+2. **Edit Outfit, Make Stickers, Inpaint & 4× Upscale**
    > *"Take this character image URL, change her outfit into a winter coat with OC Editor, turn the result into 3 cute expression stickers with Emoji Workshop, and upscale the main illustration 4× for print."*
    - Calls: `prepare_task` (`oc-editor`) → `create_task` → `prepare_task` (`emoji-workshop`) → `prepare_task` (`upscale`)
 
-5. **Check Remaining Balance & OAuth Spending Caps**
+3. **Check Remaining Balance & OAuth Spending Caps**
    > *"Check my Kusart credit balance and today's OAuth spending limit."*
    - Calls: `get_balance`
 
 ---
 
-## 5. Complete Tool Reference (21 Tools)
+## 5. Complete Tool Reference (22 Tools)
 
-All 21 tools declare complete MCP `annotations` (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) so MCP hosts distinguish safe read-only queries from billable or destructive actions.
+All 22 tools declare complete MCP `annotations` (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) so MCP hosts distinguish safe read-only queries from billable or destructive actions.
 
 ### 5.1 Discovery, Quoting & Account Balance (Read-only · Free)
 
@@ -431,7 +445,7 @@ All 21 tools declare complete MCP `annotations` (`readOnlyHint`, `destructiveHin
 
 | Tool | Purpose | Auth & Cost |
 | --- | --- | --- |
-| `create_task` | Submit an image, edit, sticker, upscale, or video generation task using confirmed parameters | OAuth / API Key (`kusa-dance` OAuth only) · Billable |
+| `create_task` | Submit an image, edit, sticker, upscale, or video generation task using confirmed parameters | OAuth / API Key · Billable |
 | `compare_models` | Run 2–4 models side by side at their lowest tier on the same prompt (quotes before charging) | OAuth / API Key · Billable |
 | `upload_image` | Upload a local image (JPG/PNG/WebP/GIF, base64, up to 10 MB) to obtain a public URL | OAuth / API Key · Free |
 | `upload_media` | Upload local reference video (MP4/MOV) or audio (MP3/WAV/M4A/AAC/OGG/FLAC, up to 10 MB) | OAuth / API Key · Free |
@@ -443,15 +457,16 @@ All 21 tools declare complete MCP `annotations` (`readOnlyHint`, `destructiveHin
 | `get_task` | Poll progress, retrieve full-resolution image/video URLs, preview thumbnails, and suggested `next_steps` | Read-only · Free |
 | `cancel_task` | Cancel a pending or running generation task | Destructive · Idempotent |
 
-### 5.5 Watermark & Privacy Settings
+### 5.5 Watermark, Privacy & Copy Protection Settings
 
 These settings belong to the Kusart account and are the same ones the Kusart website uses.
 
 | Tool | Purpose | Auth & Cost |
 | --- | --- | --- |
-| `get_my_settings` | Show whether new results get the Kusart watermark, are public, or are copy-protected, and what the account is allowed to change | OAuth / API Key · Read-only · Free |
-| `set_watermark` | Save whether new results get the watermark (only members can turn it off) | OAuth / API Key · Free |
-| `set_visibility` | Save whether new results are public or private (only members can keep results private) | OAuth / API Key · Free |
+| `get_my_settings` | Show whether new results get the Kusart watermark, are public, or have copy protection enabled, and whether the account can change watermark/privacy (via membership or credit pack balance) | OAuth / API Key · Read-only · Free |
+| `set_watermark` | Save whether new results get the watermark (members or accounts with a credit pack balance can turn it off) | OAuth / API Key · Free |
+| `set_visibility` | Save whether new results are public or private (members or accounts with a credit pack balance can keep results private) | OAuth / API Key · Free |
+| `set_copy_protection` | Save whether new results enable copy protection (available to all accounts, no membership or credit pack required; over an API key connection follows the request parameter only) | OAuth / API Key · Free |
 
 ---
 
@@ -477,14 +492,14 @@ These settings belong to the Kusart account and are the same ones the Kusart web
   No. `prepare_task` and `compare_models` (initial call) are designed to quote exact credits before execution. With OAuth 2.1, you can also set hard **per-task** and **daily** spending caps during authorization and revoke access anytime at [kusart.com/account/connected-apps](https://kusart.com/account/connected-apps).
 - **What permissions does OAuth 2.1 request?**
   Three scoped permissions only: `tasks:create` (run/cancel tasks), `tasks:read` (poll results and browse your works), and `billing:read` (view balance and spending caps). It cannot change your password or manage other OAuth grants.
-- **Why does `kusa-dance` or `pick_my_image` ask me to sign in with OAuth?**
-  Those tools access your personal Kusart asset library or personal credit wallet, which requires user-scoped OAuth 2.1 rather than a B2B API key.
+- **Why does `pick_my_image` ask me to sign in with OAuth?**
+  `pick_my_image` and personal LoRAs access your personal Kusart asset library, which requires user-scoped OAuth 2.1 rather than a B2B API key. All 17 generation models (including `kusa-dance`) work with both OAuth 2.1 and API Key (`X-API-Key`).
 - **What is the file upload limit?**
   `upload_image` and `upload_media` accept base64 payloads up to **10 MB**. For larger files, pass any public HTTPS image/video/audio URL directly in task parameters.
 - **Need help or enterprise quota?**
   Visit [kusart.com/api-for-business](https://kusart.com/api-for-business) or contact `support@kusart.com`. Terms: [kusart.com/terms](https://kusart.com/terms) · Privacy: [kusart.com/privacy](https://kusart.com/privacy).
 - **Do results have a watermark, and are they public?**
-  By default, results made through MCP get the Kusart watermark, and with OAuth sign-in they are also public (they may appear in the Kusart community). Both follow your Kusart account settings, the same ones the website uses. Only members can turn the watermark off or keep results private, with `set_watermark` / `set_visibility` or on the account page at kusart.com; `get_my_settings` shows what will apply, and `create_task` results include `applied_settings`. Over an API key connection, results are public only when a request asks for it. Direct REST API calls (not through MCP) get no watermark unless they send `watermark: true`.
+  By default, results made through MCP get the Kusart watermark, and with OAuth sign-in they are also public (they may appear in the Kusart community). Both follow your Kusart account settings, the same ones the website uses. Members and accounts with a credit pack balance can turn the watermark off or keep results private with `set_watermark` / `set_visibility` or on the account page at kusart.com. Copy protection (`set_copy_protection`) is available to all accounts without a membership or credit pack. Call `get_my_settings` to see what will apply; `create_task` results include `applied_settings`. Over an API key connection, `is_public` and `copy_protection` follow the request parameter only. Direct REST API calls (not through MCP) get no watermark unless they send `watermark: true`.
 
 ## License
 
