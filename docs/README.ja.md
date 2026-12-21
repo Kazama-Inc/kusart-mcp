@@ -7,7 +7,7 @@
 ローカル GPU やモデルの導入は不要。**Claude**・**ChatGPT / Codex**・**Gemini**・**DeepSeek**・**Grok**・**Cursor**・**VS Code**・**Windsurf** から直接、アニメイラスト・オリジナルキャラクター（OC）・スタンプ・部分再描画（インペイント）・4倍アップスケール・AIアニメ動画を生成できます。
 
 [![Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP-6366f1)](https://modelcontextprotocol.io)
-[![Tools](https://img.shields.io/badge/MCP%20Tools-21%20Annotated-10b981)](#5-全21ツールリファレンス)
+[![Tools](https://img.shields.io/badge/MCP%20Tools-22%20Annotated-10b981)](#5-全22ツールリファレンス)
 [![Models](https://img.shields.io/badge/Live%20Models-17%20Image%20%26%20Video-f59e0b)](#1-主な機能と対応モデル一覧)
 [![Auth](https://img.shields.io/badge/Auth-OAuth%202.1%20%7C%20API%20Key-0ea5e9)](#2-認証方式と-api-キーの取得方法)
 [![License](https://img.shields.io/badge/License-MIT-64748b)](../LICENSE)
@@ -28,7 +28,7 @@
 2. [認証方式と API キーの取得方法](#2-認証方式と-api-キーの取得方法)
 3. [AI モデル・クライアント別クイック接続（クリックで展開）](#3-ai-モデルクライアント別クイック接続クリックで展開)
 4. [使い方：ワークフローとプロンプト例](#4-使い方ワークフローとプロンプト例)
-5. [全21ツールリファレンス](#5-全21ツールリファレンス)
+5. [全22ツールリファレンス](#5-全22ツールリファレンス)
 6. [ディスカバリーエンドポイントと関連リンク](#6-ディスカバリーエンドポイントと関連リンク)
 7. [セキュリティ・上限設定・よくある質問](#7-セキュリティ上限設定よくある質問)
 
@@ -54,14 +54,14 @@ Kusart MCP は単なるテキスト画像生成ラッパーではなく、アニ
 | **画像** | Kusa-XL | `kusa-xl` | 定番アニメイラスト。159種の画風と img2img 対応 |
 | **画像** | Niji Journey v7 | `kusa-niji` | 高審美アニメイラスト。1回4枚生成、スタイル参照対応 |
 | **画像** | Kusa-Mix | `kusa-mix` | 汎用画像生成・編集モデル |
-| **画像** | GPT Image | `kusa-canvas` | ポスター・レイアウト・キャラカード・UI向けの鮮明な文字描画 |
+| **画像** | GPT Image | `kusa-canvas` | **GPT Image 2.6**（`gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`）対応。緻密なイラストとポスター・キャラカード・UI向けの鮮明な文字描画 |
 | **画像** | Kusa-Easy | `kusa-easy` | 重み付き画風ブレンド・手描き調・自然言語プロンプト対応 |
 | **画像** | Kusa-Krea2 | `kusa-krea2` | 自然言語から柔らかい絵画調イラストを生成 |
 | **画像** | Nano Banana | `kusa-flash` | 高速生成・編集・グッズ風スタイル変換 |
 | **画像** | Nano Banana Pro | `image-pro` | 高精度フラッグシップ画像生成・複雑編集 |
 | **動画** | Seedance 2.0 | `kusa-video` | 画像・動画・音声リファレンス対応、音声付き動画生成 |
 | **動画** | MiniMax H3 | `kusa-motion` | 表現力豊かなキャラクターモーション＋音声出力 |
-| **動画** | Kusa-Dance | `kusa-dance` | キャラ画像＋ダンス動画でダンス動画生成（720p/1080p・OAuth必須） |
+| **動画** | Kusa-Dance | `kusa-dance` | キャラ画像＋ダンス動画でダンス動画生成（720p/1080p・OAuth / API Key対応） |
 | **動画** | Kusa-Unlimited | `kusa-unlimited` | 始点・終点フレーム制御対応の特化型 img2vid |
 | **編集・補助** | OC Editor | `oc-editor` | キャラの一貫性を保ったまま衣装・ポーズ・背景・表情を編集 |
 | **編集・補助** | Emoji Workshop | `emoji-workshop` | キャラ画像と絵文字1〜3個からスタンプ用表情を生成 |
@@ -78,7 +78,7 @@ Kusart MCP は単なるテキスト画像生成ラッパーではなく、アニ
 | **主な用途** | Claude、Cursor、Codex、Gemini CLI などの対話利用 | Grok API、DeepSeek クライアント、自動化スクリプト、CI |
 | **料金** | アカウント／会員価格 | API 標準価格（専用枠または個人クレジットから消費） |
 | **上限・管理** | [連携アプリ管理](https://kusart.com/account/connected-apps) で1回・1日上限を設定・即時解除 | [API キー管理](https://kusart.com/api-for-business/keys) で発行・無効化・ローテーション |
-| **個人機能** | `pick_my_image`・個人 LoRA・`kusa-dance`・無料 `enhance_prompt` 利用可 | 公開モデル・公開 LoRA 利用可（`enhance_prompt` は1クレジット、`pick_my_image`/`kusa-dance` は OAuth 専用） |
+| **個人機能** | `pick_my_image`・個人 LoRA・無料 `enhance_prompt`・全17モデル利用可 | `kusa-dance` を含む全17モデル・公開 LoRA 利用可（`enhance_prompt` は1クレジット、`pick_my_image` と個人 LoRA は OAuth 専用） |
 
 ### Kusart API キーの取得手順（5ステップ）
 
@@ -376,7 +376,7 @@ claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp \
 
 ---
 
-## 5. 全21ツールリファレンス
+## 5. 全22ツールリファレンス
 
 すべてのツールに MCP 標準 `annotations`（`readOnlyHint` / `destructiveHint` / `idempotentHint` / `openWorldHint`）を完備しています。
 
@@ -406,7 +406,7 @@ claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp \
 
 | ツール名 | 内容 | 認証・料金 |
 | --- | --- | --- |
-| `create_task` | 確認済みパラメータで画像・編集・スタンプ・拡大・動画タスクを作成 | OAuth / API Key（`kusa-dance` は OAuth 専用）・有料 |
+| `create_task` | 確認済みパラメータで画像・編集・スタンプ・拡大・動画タスクを作成 | OAuth / API Key・有料 |
 | `compare_models` | 同一プロンプトを2〜4モデルの最安設定で並列比較（事前見積もり必須） | OAuth / API Key・有料 |
 | `upload_image` | ローカル画像（JPG/PNG/WebP/GIF、最大10MB）を公開URL化 | OAuth / API Key・無料 |
 | `upload_media` | ローカル参照動画（MP4/MOV）・音声（最大10MB）を公開URL化 | OAuth / API Key・無料 |
@@ -418,15 +418,16 @@ claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp \
 | `get_task` | 進捗確認、高解像度 URL 取得、次のステップ提案 | 読み取り専用・無料 |
 | `cancel_task` | 待機中または実行中のタスクをキャンセル | 破壊的・冪等 |
 
-### 5.5 透かしと公開の設定
+### 5.5 透かし・公開・コピー保護の設定
 
 アカウント単位の設定で、Kusart のサイトと同じ設定が使われます。
 
 | ツール名 | 説明 | 認証・費用 |
 | --- | --- | --- |
-| `get_my_settings` | これから作る作品に Kusart の透かしが入るか、公開されるか、コピー保護がかかるかと、アカウントで変更できる項目を確認 | OAuth / API キー・読み取り専用・無料 |
-| `set_watermark` | これから作る作品に透かしを入れるかを保存（透かしを外せるのは会員のみ） | OAuth / API キー・無料 |
-| `set_visibility` | これから作る作品を公開か非公開かで保存（非公開にできるのは会員のみ） | OAuth / API キー・無料 |
+| `get_my_settings` | これから作る作品に Kusart の透かしが入るか、公開されるか、コピー保護がかかるかと、アカウントで変更できる項目を確認（会員またはクレジットパック残高で透かし解除・非公開可） | OAuth / API キー・読み取り専用・無料 |
+| `set_watermark` | これから作る作品に透かしを入れるかを保存（会員またはクレジットパック残高のあるアカウントは透かしをオフに可能） | OAuth / API キー・無料 |
+| `set_visibility` | これから作る作品を公開か非公開かで保存（会員またはクレジットパック残高のあるアカウントは非公開に可能） | OAuth / API キー・無料 |
+| `set_copy_protection` | これから作る作品にコピー保護をかけるかを保存（全アカウント利用可、会員・クレジットパック不要。API キー接続時はリクエスト指定のみ適用） | OAuth / API キー・無料 |
 
 ---
 
@@ -453,7 +454,7 @@ claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp \
 - **ファイルアップロード上限は？** `upload_image` / `upload_media` は最大 **10 MB**（base64）です。それ以上のファイルは公開 HTTPS URL を直接渡してください。
 - **お問い合わせ：** [kusart.com/api-for-business](https://kusart.com/api-for-business) · `support@kusart.com` · [利用規約](https://kusart.com/terms) · [プライバシーポリシー](https://kusart.com/privacy)
 - **作品に透かしは入りますか？公開されますか？**
-  MCP で作った作品には既定で Kusart の透かしが入り、OAuth でサインインした場合は既定で公開されます（Kusart のコミュニティに表示されることがあります）。どちらも Kusart アカウントの設定に従い、サイトと同じ設定が使われます。透かしを外したり非公開にしたりできるのは会員だけで、`set_watermark` / `set_visibility` または kusart.com のアカウントページで変更できます。実際に適用される内容は `get_my_settings` で確認でき、`create_task` の結果にも `applied_settings` が入ります。API キーで接続した場合は、リクエストで指定したときだけ公開されます。MCP を通さず REST API を直接呼ぶ場合は、`watermark: true` を送らない限り透かしは入りません。
+  MCP で作った作品には既定で Kusart の透かしが入り、OAuth でサインインした場合は既定で公開されます（Kusart のコミュニティに表示されることがあります）。どちらも Kusart アカウントの設定に従い、サイトと同じ設定が使われます。会員およびクレジットパック残高のあるアカウントは、`set_watermark` / `set_visibility` または kusart.com のアカウントページで透かしを外したり非公開にしたりできます。コピー保護（`set_copy_protection`）は全アカウントで利用可能です。実際に適用される内容は `get_my_settings` で確認でき、`create_task` の結果にも `applied_settings` が入ります。API キーで接続した場合は、`is_public` と `copy_protection` はリクエストで指定した値のみ適用されます。MCP を通さず REST API を直接呼ぶ場合は、`watermark: true` を送らない限り透かしは入りません。
 
 ## ライセンス
 

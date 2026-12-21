@@ -7,7 +7,7 @@
 无需本地显卡或部署模型，直接在 **Claude**、**ChatGPT / Codex**、**Gemini**、**DeepSeek**、**Grok**、**Cursor**、**VS Code** 与 **Windsurf** 中生成二次元插画、原创角色（OC）、表情包贴纸、局部重绘（Inpaint）、4 倍超分放大与 AI 动漫视频。
 
 [![Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP-6366f1)](https://modelcontextprotocol.io)
-[![Tools](https://img.shields.io/badge/MCP%20Tools-21%20Annotated-10b981)](#5-完整工具参考21-个工具)
+[![Tools](https://img.shields.io/badge/MCP%20Tools-22%20Annotated-10b981)](#5-完整工具参考22-个工具)
 [![Models](https://img.shields.io/badge/Live%20Models-17%20Image%20%26%20Video-f59e0b)](#1-核心能力与在线模型矩阵)
 [![Auth](https://img.shields.io/badge/Auth-OAuth%202.1%20%7C%20API%20Key-0ea5e9)](#2-鉴权方式与-api-key-申请指引)
 [![License](https://img.shields.io/badge/License-MIT-64748b)](../LICENSE)
@@ -28,7 +28,7 @@
 2. [鉴权方式与 API Key 申请指引](#2-鉴权方式与-api-key-申请指引)
 3. [各主流模型与客户端快速接入（点击展开）](#3-各主流模型与客户端快速接入点击展开)
 4. [使用方式：完整工作流与对话示例](#4-使用方式完整工作流与对话示例)
-5. [完整工具参考（21 个工具）](#5-完整工具参考21-个工具)
+5. [完整工具参考（22 个工具）](#5-完整工具参考22-个工具)
 6. [自发现端点与相关生态](#6-自发现端点与相关生态)
 7. [安全机制、消费上限与常见问题](#7-安全机制消费上限与常见问题)
 
@@ -54,14 +54,14 @@ Kusart MCP 面向完整的二次元视觉与视频创作链路，而不是简陋
 | **图像生成** | Kusa-XL | `kusa-xl` | 经典二次元插画，159 种画风，支持图生图 |
 | **图像生成** | Niji Journey v7 | `kusa-niji` | 高审美二次元插画，单次 4 图，支持风格参考 |
 | **图像生成** | Kusa-Mix | `kusa-mix` | 通用型图像生成与编辑模型 |
-| **图像生成** | GPT Image | `kusa-canvas` | 清晰中英文字体渲染，适合海报、排版、角色卡与游戏 UI |
+| **图像生成** | GPT Image | `kusa-canvas` | 含 **GPT Image 2.6**（`gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`），精致插画与清晰文字排版、海报、角色卡与游戏 UI |
 | **图像生成** | Kusa-Easy | `kusa-easy` | 按权重混合多种画风，手绘质感，原生支持自然语言提示词 |
 | **图像生成** | Kusa-Krea2 | `kusa-krea2` | 柔和绘画质感插画，适合自然语言描述 |
 | **图像生成** | Nano Banana | `kusa-flash` | 高速出图、改图与角色周边风格转换 |
 | **图像生成** | Nano Banana Pro | `image-pro` | 旗舰高精度图像生成与复杂多图编辑 |
 | **视频生成** | Seedance 2.0 | `kusa-video` | 支持图片、视频与音频多模态参考生成，带音效输出 |
 | **视频生成** | MiniMax H3 | `kusa-motion` | 富有表现力的角色动作视频，支持音频输出 |
-| **视频生成** | Kusa-Dance | `kusa-dance` | 角色舞蹈与动作迁移（720p / 1080p；需 OAuth 登录） |
+| **视频生成** | Kusa-Dance | `kusa-dance` | 角色舞蹈与动作迁移（720p / 1080p；支持 OAuth 与 API Key） |
 | **视频生成** | Kusa-Unlimited | `kusa-unlimited` | 专项动作图生视频，支持首帧与尾帧控制 |
 | **编辑与工具** | OC Editor | `oc-editor` | 保持角色一致性的服装、姿势、背景与表情编辑 |
 | **编辑与工具** | Emoji Workshop | `emoji-workshop` | 输入角色图 + 1–3 个表情符号，直接生成角色表情包贴纸 |
@@ -80,7 +80,7 @@ Kusart MCP 支持两种鉴权方式，按客户端场景自由选择：
 | **适用场景** | Claude、Cursor、Codex、Gemini CLI 等个人交互创作 | Grok API、DeepSeek 客户端、脚本/自动化、CI 与团队调用 |
 | **计费口径** | 扣本人账号积分，享站内会员价 | 按 API 门户标价计费（优先扣 Key 绑定的专属额度池，否则扣账号积分） |
 | **风控与管控** | 支持单次与每日积分上限，随时在 [已连接应用](https://kusart.com/account/connected-apps) 调整或撤销 | 随时在 [API 密钥管理](https://kusart.com/api-for-business/keys) 创建、禁用或轮换 |
-| **个人资产与能力** | 解锁 `pick_my_image`、个人 LoRA、`kusa-dance`、免费 `enhance_prompt` | 可用全部公开模型与 LoRA（`enhance_prompt` 1 积分/次；`pick_my_image` 与 `kusa-dance` 仅限 OAuth） |
+| **个人资产与能力** | 解锁 `pick_my_image`、个人 LoRA、免费 `enhance_prompt` 与全部 17 款模型 | 支持全部 17 款模型含 `kusa-dance` 与公开 LoRA（`enhance_prompt` 1 积分/次；`pick_my_image` 与个人 LoRA 仅限 OAuth） |
 
 ### 如何申请 Kusart API Key（5 步上手）
 
@@ -399,9 +399,9 @@ xAI Responses API 支持在 `tools` 数组中直接挂载远程 MCP 服务：
 
 ---
 
-## 5. 完整工具参考（21 个工具）
+## 5. 完整工具参考（22 个工具）
 
-全部 21 个工具均声明完整的 MCP `annotations`（`readOnlyHint`、`destructiveHint`、`idempotentHint`、`openWorldHint`），客户端可清晰区分只读查询与扣费/取消操作。
+全部 22 个工具均声明完整的 MCP `annotations`（`readOnlyHint`、`destructiveHint`、`idempotentHint`、`openWorldHint`），客户端可清晰区分只读查询与扣费/取消操作。
 
 ### 5.1 目录查询、报价与余额（只读 · 免费）
 
@@ -429,7 +429,7 @@ xAI Responses API 支持在 `tools` 数组中直接挂载远程 MCP 服务：
 
 | 工具名 | 功能说明 | 鉴权与费用 |
 | --- | --- | --- |
-| `create_task` | 用已确认的参数发起生图、改图、表情包、超分或视频生成任务 | OAuth / API Key（`kusa-dance` 仅 OAuth）· 按档扣积分 |
+| `create_task` | 用已确认的参数发起生图、改图、表情包、超分或视频生成任务 | OAuth / API Key · 按档扣积分 |
 | `compare_models` | 用同一提示词在 2–4 个模型的最低档并排试画对比（先报价后确认扣费） | OAuth / API Key · 按总报价扣积分 |
 | `upload_image` | 上传本地图片（JPG/PNG/WebP/GIF，base64，最大 10 MB）换取公开 URL | OAuth / API Key · 免费 |
 | `upload_media` | 上传本地参考视频（MP4/MOV）或音频（MP3/WAV/M4A/AAC/OGG/FLAC，最大 10 MB） | OAuth / API Key · 免费 |
@@ -441,15 +441,16 @@ xAI Responses API 支持在 `tools` 数组中直接挂载远程 MCP 服务：
 | `get_task` | 轮询任务进度、获取高清图/视频原链接、缩略图与后续操作建议 | 只读 · 免费 |
 | `cancel_task` | 取消排队中或运行中的任务 | 破坏性 · 幂等 |
 
-### 5.5 水印与公开设置
+### 5.5 水印、公开与复制保护设置
 
 按 Kusart 账号保存，和 Kusart 网站用的是同一份设置。
 
 | 工具名 | 用途 | 鉴权与费用 |
 | --- | --- | --- |
-| `get_my_settings` | 查看之后生成的作品会不会加 Kusart 水印、会不会公开、有没有防复制保护，以及账号能改哪些 | OAuth / API Key · 只读 · 免费 |
-| `set_watermark` | 保存之后生成的作品要不要加水印（只有会员能去掉水印） | OAuth / API Key · 免费 |
-| `set_visibility` | 保存之后生成的作品公开还是私密（只有会员能设为私密） | OAuth / API Key · 免费 |
+| `get_my_settings` | 查看之后生成的作品会不会加 Kusart 水印、会不会公开、有没有复制保护，以及账号能改哪些（会员或有积分包余额均可去水印/设私密） | OAuth / API Key · 只读 · 免费 |
+| `set_watermark` | 保存之后生成的作品要不要加水印（会员或有积分包余额的账号可关闭水印） | OAuth / API Key · 免费 |
+| `set_visibility` | 保存之后生成的作品公开还是私密（会员或有积分包余额的账号可设为私密） | OAuth / API Key · 免费 |
+| `set_copy_protection` | 保存之后生成的作品是否开启复制保护（全部账号可用，无需会员或积分包；API Key 连接时仅看单次请求参数） | OAuth / API Key · 免费 |
 
 ---
 
@@ -475,14 +476,14 @@ xAI Responses API 支持在 `tools` 数组中直接挂载远程 MCP 服务：
   不会。`prepare_task` 与 `compare_models`（首次调用）均强制先免费报价；通过 OAuth 2.1 授权时还可直接设定**单次消费上限**和**每日消费上限**，并可随时在 [kusart.com/account/connected-apps](https://kusart.com/account/connected-apps) 修改或一键撤销授权。
 - **OAuth 2.1 会申请哪些权限？**
   仅申请三项最小权限：`tasks:create`（发起与取消生成）、`tasks:read`（查询结果与浏览历史作品）、`billing:read`（查看余额与限额），无法修改密码或管理其他授权。
-- **为什么 `kusa-dance` 和 `pick_my_image` 要求 OAuth 登录？**
-  这两项能力需要读取你的个人 Kusart 作品库或个人钱包，属于用户态能力，不支持使用 B 端 API Key 调用。
+- **为什么 `pick_my_image` 要求 OAuth 登录？**
+  `pick_my_image` 与个人 LoRA 需要读取你的个人 Kusart 作品库，属于用户态能力，需 OAuth 2.1 登录。全部 17 款生成模型（含 `kusa-dance`）均已同时支持 OAuth 2.1 与 API Key。
 - **上传本地文件有多大限制？**
   `upload_image` 与 `upload_media` 支持最大 **10 MB** 的 base64 上传；更大的图片/视频/音频文件可直接传入公开 HTTPS URL。
 - **技术支持与商业额度合作**
   访问 [kusart.com/api-for-business](https://kusart.com/api-for-business) 或发邮件至 `support@kusart.com`。服务条款：[kusart.com/terms](https://kusart.com/terms) · 隐私政策：[kusart.com/privacy](https://kusart.com/privacy)。
 - **生成的作品会加水印吗？会公开吗？**
-  通过 MCP 生成的作品默认加 Kusart 水印；用 OAuth 登录时默认也是公开的（可能出现在 Kusart 社区）。两项都按 Kusart 账号设置走，和网站用的是同一份。只有会员能去掉水印或设为私密，可以用 `set_watermark` / `set_visibility`，也可以在 kusart.com 的账号页改；实际会怎样用 `get_my_settings` 查看，`create_task` 的结果里也有 `applied_settings`。用 API Key 连接时，只有请求里明确要求才会公开。不经过 MCP、直接调用 REST API 时，不传 `watermark: true` 就不加水印。
+  通过 MCP 生成的作品默认加 Kusart 水印；用 OAuth 登录时默认也是公开的（可能出现在 Kusart 社区）。两项都按 Kusart 账号设置走，和网站用的是同一份。会员以及拥有积分包余额的账号都可以关闭水印或设为私密，可以用 `set_watermark` / `set_visibility`，也可以在 kusart.com 的账号页改；复制保护（`set_copy_protection`）对所有账号开放，无需会员或积分包。实际会怎样用 `get_my_settings` 查看，`create_task` 的结果里也有 `applied_settings`。用 API Key 连接时，`is_public` 与 `copy_protection` 仅按单次请求参数生效。不经过 MCP、直接调用 REST API 时，不传 `watermark: true` 就不加水印。
 
 ## 开源协议
 

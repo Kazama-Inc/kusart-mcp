@@ -7,7 +7,7 @@
 Erstelle Anime-Illustrationen, Original Characters (OCs), Sticker, lokales Inpainting, 4×-Upscaling und KI-Anime-Videos direkt in **Claude**, **ChatGPT / Codex**, **Gemini**, **DeepSeek**, **Grok**, **Cursor**, **VS Code** und **Windsurf** — ohne lokale GPU oder Modellinstallation.
 
 [![Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP-6366f1)](https://modelcontextprotocol.io)
-[![Tools](https://img.shields.io/badge/MCP%20Tools-21%20Annotated-10b981)](#5-vollständige-tool-referenz-21-tools)
+[![Tools](https://img.shields.io/badge/MCP%20Tools-22%20Annotated-10b981)](#5-vollständige-tool-referenz-22-tools)
 [![Models](https://img.shields.io/badge/Live%20Models-17%20Image%20%26%20Video-f59e0b)](#1-kernfunktionen-und-modellmatrix)
 [![Auth](https://img.shields.io/badge/Auth-OAuth%202.1%20%7C%20API%20Key-0ea5e9)](#2-authentifizierung-und-api-key-erstellen)
 [![License](https://img.shields.io/badge/License-MIT-64748b)](../LICENSE)
@@ -28,7 +28,7 @@ Erstelle Anime-Illustrationen, Original Characters (OCs), Sticker, lokales Inpai
 2. [Authentifizierung und API-Key erstellen](#2-authentifizierung-und-api-key-erstellen)
 3. [Schnellverbindung nach KI-Modell und Client](#3-schnellverbindung-nach-ki-modell-und-client)
 4. [Anwendung: Workflow und Prompt-Beispiele](#4-anwendung-workflow-und-prompt-beispiele)
-5. [Vollständige Tool-Referenz (21 Tools)](#5-vollständige-tool-referenz-21-tools)
+5. [Vollständige Tool-Referenz (22 Tools)](#5-vollständige-tool-referenz-22-tools)
 6. [Discovery-Endpunkte und Ökosystem](#6-discovery-endpunkte-und-ökosystem)
 7. [Sicherheit, Ausgabenlimits und FAQ](#7-sicherheit-ausgabenlimits-und-faq)
 
@@ -54,14 +54,14 @@ Aktuelle Versionen, Schemas und Credits findest du über `list_models` oder [kus
 | **Bild** | Kusa-XL | `kusa-xl` | Klassische Anime-Illustration, 159 Stile, Image-to-Image |
 | **Bild** | Niji Journey v7 | `kusa-niji` | Hochästhetische Anime-Illustrationen, 4 Bilder pro Lauf |
 | **Bild** | Kusa-Mix | `kusa-mix` | Vielseitige Bildgenerierung und -bearbeitung |
-| **Bild** | GPT Image | `kusa-canvas` | Klare Schrift für Poster, Layouts, OC-Karten und UI |
+| **Bild** | GPT Image | `kusa-canvas` | Inkl. **GPT Image 2.6** (`gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`) für feine Illustrationen und klare Schrift für Poster, Layouts, OC-Karten und UI |
 | **Bild** | Kusa-Easy | `kusa-easy` | Gewichtetes Stil-Blending, handgemalte Optik, natürliche Sprache |
 | **Bild** | Kusa-Krea2 | `kusa-krea2` | Sanfte, malerische Illustration aus natürlicher Sprache |
 | **Bild** | Nano Banana | `kusa-flash` | Schnelle Generierung, Bearbeitung und Merch-Stile |
 | **Bild** | Nano Banana Pro | `image-pro` | Hochpräzises Flaggschiff für Generierung & komplexe Edits |
 | **Video** | Seedance 2.0 | `kusa-video` | Video mit Bild-, Video- & Audio-Referenzen inkl. Tonausgabe |
 | **Video** | MiniMax H3 | `kusa-motion` | Ausdrucksstarke Charakterbewegung mit synchronem Audio |
-| **Video** | Kusa-Dance | `kusa-dance` | Tanz- & Bewegungstransfer (720p / 1080p; OAuth erforderlich) |
+| **Video** | Kusa-Dance | `kusa-dance` | Tanz- & Bewegungstransfer (720p / 1080p; OAuth & API-Key) |
 | **Video** | Kusa-Unlimited | `kusa-unlimited` | Image-to-Video mit Start- und Endframe-Steuerung |
 | **Bearbeitung** | OC Editor | `oc-editor` | Ändert Outfit, Pose, Hintergrund oder Mimik bei gleicher Identität |
 | **Bearbeitung** | Emoji Workshop | `emoji-workshop` | Erzeugt Sticker aus Charakterbild + 1–3 Emojis |
@@ -78,7 +78,7 @@ Aktuelle Versionen, Schemas und Credits findest du über `list_models` oder [kus
 | **Ideal für** | Claude, Cursor, Codex, Gemini CLI | Grok API, DeepSeek-Clients, Skripte, CI & Automatisierung |
 | **Abrechnung** | Konto-/Mitgliedspreis | Standard-API-Preis (Kontingent-Pool oder Konto-Credits) |
 | **Kostenkontrolle** | Pro-Task- & Tageslimits unter [Connected Apps](https://kusart.com/account/connected-apps) | Erstellen, sperren & rotieren unter [API Keys](https://kusart.com/api-for-business/keys) |
-| **Persönliche Tools** | Schaltet `pick_my_image`, eigene LoRAs, `kusa-dance`, kostenloses `enhance_prompt` frei | Öffentliche Modelle/LoRAs (`enhance_prompt`: 1 Credit; `pick_my_image`/`kusa-dance`: nur OAuth) |
+| **Persönliche Tools** | Schaltet `pick_my_image`, eigene LoRAs, kostenloses `enhance_prompt` & alle 17 Modelle frei | Alle 17 Modelle inkl. `kusa-dance` & öffentliche LoRAs (`enhance_prompt`: 1 Credit; `pick_my_image` & eigene LoRAs: nur OAuth) |
 
 ### Kusart API-Key in 5 Schritten erhalten
 
@@ -326,17 +326,17 @@ Anfrage in natürlicher Sprache
 
 ---
 
-## 5. Vollständige Tool-Referenz (21 Tools)
+## 5. Vollständige Tool-Referenz (22 Tools)
 
-Alle 21 Tools deklarieren die 4 Standard-MCP-Annotationen (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`).
+Alle 22 Tools deklarieren die 4 Standard-MCP-Annotationen (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`).
 
 | Modul | Tools | Zugang & Kosten |
 | --- | --- | --- |
 | **Discovery, Kalkulation & Guthaben** | `list_models`, `get_model`, `list_styles`, `prepare_task`, `get_balance` | Nur Lesen · Kostenlos (OAuth / API-Key) |
 | **Visuelle Picker & Prompts** | `pick_style`, `pick_lora`, `pick_template`, `pick_dance_template`, `pick_my_image` (**nur OAuth**), `pick_inpaint_area`, `enhance_prompt` | Kostenlos (`enhance_prompt`: gratis OAuth / 1 Credit API-Key) |
-| **Generierung & Medien-Upload** | `create_task` (`kusa-dance` nur OAuth), `compare_models`, `upload_image`, `upload_media` | Kostenpflichtig nach Kalkulation; Uploads gratis ≤ 10 MB |
+| **Generierung & Medien-Upload** | `create_task`, `compare_models`, `upload_image`, `upload_media` | Kostenpflichtig nach Kalkulation; Uploads gratis ≤ 10 MB |
 | **Task-Steuerung** | `get_task` (nur Lesen), `cancel_task` (destruktiv / idempotent) | Fortschritt abfragen & abbrechen |
-| **Wasserzeichen & Sichtbarkeit** | `get_my_settings` (nur Lesen), `set_watermark`, `set_visibility` | Kostenlos (OAuth / API-Key); Kontoeinstellung wie auf der Website, nur Mitglieder können das Wasserzeichen abschalten oder privat erstellen |
+| **Wasserzeichen, Sichtbarkeit & Kopierschutz** | `get_my_settings` (nur Lesen), `set_watermark`, `set_visibility`, `set_copy_protection` | Kostenlos (OAuth / API-Key); Mitglieder oder Konten mit Credit-Paket-Guthaben können Wasserzeichen abschalten oder privat erstellen; `set_copy_protection` für alle Konten |
 
 ---
 
@@ -358,7 +358,7 @@ Alle 21 Tools deklarieren die 4 Standard-MCP-Annotationen (`readOnlyHint`, `dest
 - **OAuth-2.1-Berechtigungen:** nur `tasks:create`, `tasks:read` und `billing:read`.
 - **Upload-Limit:** 10 MB per Base64 (`upload_image` / `upload_media`); für größere Dateien einfach eine öffentliche HTTPS-URL übergeben.
 - **Support:** `support@kusart.com` · [AGB](https://kusart.com/terms) · [Datenschutz](https://kusart.com/privacy)
-- **Wasserzeichen und Sichtbarkeit:** Über MCP erstellte Ergebnisse bekommen standardmäßig das Kusart-Wasserzeichen und sind mit OAuth standardmäßig öffentlich (sie können in der Kusart-Community erscheinen). Beides folgt den Kontoeinstellungen, denselben wie auf der Website; nur Mitglieder können das Wasserzeichen abschalten oder Ergebnisse privat halten (`set_watermark` / `set_visibility`), `get_my_settings` zeigt, was gilt. Mit API-Key sind Ergebnisse nur öffentlich, wenn die Anfrage es verlangt; direkte REST-API-Aufrufe (ohne MCP) bekommen nur mit `watermark: true` ein Wasserzeichen.
+- **Wasserzeichen und Sichtbarkeit:** Über MCP erstellte Ergebnisse bekommen standardmäßig das Kusart-Wasserzeichen und sind mit OAuth standardmäßig öffentlich (sie können in der Kusart-Community erscheinen). Beides folgt den Kontoeinstellungen, denselben wie auf der Website; Mitglieder sowie Konten mit Credit-Paket-Guthaben können das Wasserzeichen abschalten oder Ergebnisse privat halten (`set_watermark` / `set_visibility`); `set_copy_protection` steht allen Konten offen, `get_my_settings` zeigt, was gilt. Mit API-Key folgen `is_public` und `copy_protection` nur dem jeweiligen Request; direkte REST-API-Aufrufe (ohne MCP) bekommen nur mit `watermark: true` ein Wasserzeichen.
 
 ## Lizenz
 

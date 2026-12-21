@@ -2,8 +2,8 @@
   "$schema": "https://open-plugins.com/schemas/1.0.0/plugin.schema.json",
   "name": "kusart",
   "displayName": "Kusart",
-  "version": "1.1.0",
-  "description": "Anime image, original character (OC) and anime video generation for AI agents through the official Kusart remote MCP server. OAuth 2.1 sign-in or API key; free daily credits. Watermark and privacy follow your Kusart account settings.",
+  "version": "1.2.0",
+  "description": "Anime image, original character (OC) and anime video generation for AI agents through the official Kusart remote MCP server. OAuth 2.1 sign-in or API key; 22 tools, free daily credits. Watermark, privacy, and copy protection follow your Kusart account settings.",
   "author": {
     "name": "Kusart",
     "url": "https://kusart.com"
