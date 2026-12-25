@@ -56,7 +56,7 @@ Query `list_models` or visit [kusart.com/api-for-business/models](https://kusart
 | **Image** | Kusa-XL | `kusa-xl` | Classic anime illustration, 159 art styles, and image-to-image |
 | **Image** | Niji Journey v7 | `kusa-niji` | High-aesthetic anime illustrations, 4 images per run, style references |
 | **Image** | Kusa-Mix | `kusa-mix` | All-purpose image generation & editing |
-| **Image** | GPT Image | `kusa-canvas` | Crisp lettering for posters, layouts, character cards, and UI artwork |
+| **Image** | GPT Image | `gpt-image` | Crisp lettering for posters, layouts, character cards, and UI artwork |
 | **Image** | Kusa-Easy | `kusa-easy` | Weighted style blending, hand-painted aesthetic, natural-language prompts |
 | **Image** | Kusa-Krea2 | `kusa-krea2` | Soft, painterly illustration from natural-language descriptions |
 | **Image** | Nano Banana | `kusa-flash` | Fast image generation, editing, and character merch transformations |

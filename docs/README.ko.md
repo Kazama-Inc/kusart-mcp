@@ -54,7 +54,7 @@ Kusart MCP는 단순한 이미지 생성 래퍼가 아닌, 완성형 애니메�
 | **이미지** | Kusa-XL | `kusa-xl` | 클래식 애니메이션 일러스트, 159종 화풍, img2img |
 | **이미지** | Niji Journey v7 | `kusa-niji` | 고미학 일러스트, 1회 4장 생성, 스타일 레퍼런스 |
 | **이미지** | Kusa-Mix | `kusa-mix` | 범용 이미지 생성 및 편집 |
-| **이미지** | GPT Image | `kusa-canvas` | 포스터·레이아웃·캐릭터 카드·UI용 선명한 텍스트 렌더링 |
+| **이미지** | GPT Image | `gpt-image` | 포스터·레이아웃·캐릭터 카드·UI용 선명한 텍스트 렌더링 |
 | **이미지** | Kusa-Easy | `kusa-easy` | 가중치 스타일 블렌딩, 수작업 느낌, 자연어 프롬프트 |
 | **이미지** | Kusa-Krea2 | `kusa-krea2` | 자연어 기반의 부드러운 회화풍 일러스트 |
 | **이미지** | Nano Banana | `kusa-flash` | 빠른 생성·편집 및 캐릭터 굿즈 스타일 변환 |

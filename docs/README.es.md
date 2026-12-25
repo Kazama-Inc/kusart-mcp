@@ -54,7 +54,7 @@ Consulta `list_models` o [kusart.com/api-for-business/models](https://kusart.com
 | **Imagen** | Kusa-XL | `kusa-xl` | Ilustración anime clásica, 159 estilos e image-to-image |
 | **Imagen** | Niji Journey v7 | `kusa-niji` | Ilustraciones anime de alta estética, 4 imágenes por ejecución |
 | **Imagen** | Kusa-Mix | `kusa-mix` | Generación y edición multipropósito |
-| **Imagen** | GPT Image | `kusa-canvas` | Tipografía nítida para pósters, layouts, fichas OC y UI |
+| **Imagen** | GPT Image | `gpt-image` | Tipografía nítida para pósters, layouts, fichas OC y UI |
 | **Imagen** | Kusa-Easy | `kusa-easy` | Mezcla de estilos por peso, acabado artesanal, lenguaje natural |
 | **Imagen** | Kusa-Krea2 | `kusa-krea2` | Ilustración suave y pictórica con lenguaje natural |
 | **Imagen** | Nano Banana | `kusa-flash` | Generación rápida, edición y estilos de merchandising |
