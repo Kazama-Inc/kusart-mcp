@@ -54,7 +54,7 @@ Aktuelle Versionen, Schemas und Credits findest du über `list_models` oder [kus
 | **Bild** | Kusa-XL | `kusa-xl` | Klassische Anime-Illustration, 159 Stile, Image-to-Image |
 | **Bild** | Niji Journey v7 | `kusa-niji` | Hochästhetische Anime-Illustrationen, 4 Bilder pro Lauf |
 | **Bild** | Kusa-Mix | `kusa-mix` | Vielseitige Bildgenerierung und -bearbeitung |
-| **Bild** | GPT Image | `kusa-canvas` | Inkl. **GPT Image 2.6** (`gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`) für feine Illustrationen und klare Schrift für Poster, Layouts, OC-Karten und UI |
+| **Bild** | GPT Image | `gpt-image` | Inkl. **GPT Image 2.6** (`gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`) für feine Illustrationen und klare Schrift für Poster, Layouts, OC-Karten und UI |
 | **Bild** | Kusa-Easy | `kusa-easy` | Gewichtetes Stil-Blending, handgemalte Optik, natürliche Sprache |
 | **Bild** | Kusa-Krea2 | `kusa-krea2` | Sanfte, malerische Illustration aus natürlicher Sprache |
 | **Bild** | Nano Banana | `kusa-flash` | Schnelle Generierung, Bearbeitung und Merch-Stile |

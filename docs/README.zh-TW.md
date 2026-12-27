@@ -54,7 +54,7 @@ Kusart MCP 為完整的二次元圖像與影片創作工作流打造，而非陽
 | **圖像生成** | Kusa-XL | `kusa-xl` | 經典二次元插畫，159 種畫風與圖生圖 |
 | **圖像生成** | Niji Journey v7 | `kusa-niji` | 高審美動漫插畫，單次產出 4 張，支援風格參考 |
 | **圖像生成** | Kusa-Mix | `kusa-mix` | 全方位圖像生成與編輯模型 |
-| **圖像生成** | GPT Image | `kusa-canvas` | 含 **GPT Image 2.6**（`gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`），精緻插畫與清晰文字排版、海報、角色卡與遊戲 UI |
+| **圖像生成** | GPT Image | `gpt-image` | 含 **GPT Image 2.6**（`gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`），精緻插畫與清晰文字排版、海報、角色卡與遊戲 UI |
 | **圖像生成** | Kusa-Easy | `kusa-easy` | 按權重混合畫風、手繪筆觸與自然語言提示詞 |
 | **圖像生成** | Kusa-Krea2 | `kusa-krea2` | 柔和繪畫風插畫，適合自然語言描述 |
 | **圖像生成** | Nano Banana | `kusa-flash` | 快速生成、改圖與角色周邊風格轉換 |

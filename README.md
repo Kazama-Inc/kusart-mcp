@@ -56,7 +56,7 @@ Query `list_models` or visit [kusart.com/api-for-business/models](https://kusart
 | **Image** | Kusa-XL | `kusa-xl` | Classic anime illustration, 159 art styles, and image-to-image |
 | **Image** | Niji Journey v7 | `kusa-niji` | High-aesthetic anime illustrations, 4 images per run, style references |
 | **Image** | Kusa-Mix | `kusa-mix` | All-purpose image generation & editing |
-| **Image** | GPT Image | `kusa-canvas` | Includes **GPT Image 2.6** (`gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`) for refined illustrations, crisp poster lettering, layouts, character cards, and UI artwork |
+| **Image** | GPT Image | `gpt-image` | Includes **GPT Image 2.6** (`gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`) for refined illustrations, crisp poster lettering, layouts, character cards, and UI artwork |
 | **Image** | Kusa-Easy | `kusa-easy` | Weighted style blending, hand-painted aesthetic, natural-language prompts |
 | **Image** | Kusa-Krea2 | `kusa-krea2` | Soft, painterly illustration from natural-language descriptions |
 | **Image** | Nano Banana | `kusa-flash` | Fast image generation, editing, and character merch transformations |
@@ -389,7 +389,7 @@ Paste any of these starter prompts into Claude, Cursor, or ChatGPT right after c
 
 2. **Refined Illustration & Crisp Typography (`gpt-image-2.6`)**
    ```text
-   Use Kusart (kusa-canvas, gpt-image-2.6-sunburst) to illustrate a cozy sunset rooftop anime cafe scene with crisp Japanese signage and warm golden lighting. Quote credits first.
+   Use Kusart (gpt-image, gpt-image-2.6-sunburst) to illustrate a cozy sunset rooftop anime cafe scene with crisp Japanese signage and warm golden lighting. Quote credits first.
    ```
    - Calls: `prepare_task` → `create_task` → `get_task`
 

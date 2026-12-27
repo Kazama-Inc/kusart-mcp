@@ -54,7 +54,7 @@ Kusart MCP は単なるテキスト画像生成ラッパーではなく、アニ
 | **画像** | Kusa-XL | `kusa-xl` | 定番アニメイラスト。159種の画風と img2img 対応 |
 | **画像** | Niji Journey v7 | `kusa-niji` | 高審美アニメイラスト。1回4枚生成、スタイル参照対応 |
 | **画像** | Kusa-Mix | `kusa-mix` | 汎用画像生成・編集モデル |
-| **画像** | GPT Image | `kusa-canvas` | **GPT Image 2.6**（`gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`）対応。緻密なイラストとポスター・キャラカード・UI向けの鮮明な文字描画 |
+| **画像** | GPT Image | `gpt-image` | **GPT Image 2.6**（`gpt-image-2.6-flare` / `gpt-image-2.6-sunburst`）対応。緻密なイラストとポスター・キャラカード・UI向けの鮮明な文字描画 |
 | **画像** | Kusa-Easy | `kusa-easy` | 重み付き画風ブレンド・手描き調・自然言語プロンプト対応 |
 | **画像** | Kusa-Krea2 | `kusa-krea2` | 自然言語から柔らかい絵画調イラストを生成 |
 | **画像** | Nano Banana | `kusa-flash` | 高速生成・編集・グッズ風スタイル変換 |
