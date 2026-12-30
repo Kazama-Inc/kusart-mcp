@@ -2,8 +2,8 @@
   "$schema": "https://open-plugins.com/schemas/1.0.0/plugin.schema.json",
   "name": "kusart",
   "displayName": "Kusart",
-  "version": "1.2.0",
-  "description": "Anime image, original character (OC) and anime video generation for AI agents through the official Kusart remote MCP server. OAuth 2.1 sign-in or API key; 22 tools, free daily credits. Watermark, privacy, and copy protection follow your Kusart account settings.",
+  "version": "1.3.0",
+  "description": "Anime image, original character (OC), sticker & anime video generation for AI agents via the official Kusart remote MCP server. 23 tools, 5 built-in workflow prompts, Streamable HTTP SSE progress, direct file upload, OAuth 2.1 (200 welcome + 100 daily free credits) or API key.",
   "author": {
     "name": "Kusart",
     "url": "https://kusart.com"
@@ -11,5 +11,19 @@
   "homepage": "https://kusart.com/mcp",
   "repository": "https://github.com/Kazama-Inc/kusart-mcp",
   "license": "MIT",
-  "keywords": ["mcp", "anime", "anime-ai", "image-generation", "video-generation", "character-consistency", "oc", "kusart"]
+  "keywords": [
+    "mcp",
+    "anime",
+    "anime-ai",
+    "image-generation",
+    "video-generation",
+    "character-consistency",
+    "oc",
+    "stickers",
+    "inpainting",
+    "claude",
+    "cursor",
+    "codex",
+    "kusart"
+  ]
 }

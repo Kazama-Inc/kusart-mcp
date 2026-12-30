@@ -4,13 +4,17 @@
 
 **[Kusart](https://kusart.com) 公式リモート Model Context Protocol（MCP）サーバー**
 
-ローカル GPU やモデルの導入は不要。**Claude**・**ChatGPT / Codex**・**Gemini**・**DeepSeek**・**Grok**・**Cursor**・**VS Code**・**Windsurf** から直接、アニメイラスト・オリジナルキャラクター（OC）・スタンプ・部分再描画（インペイント）・4倍アップスケール・AIアニメ動画を生成できます。
+ローカル GPU やモデルの導入は不要。**Claude**・**ChatGPT / Codex**・**Gemini**・**DeepSeek**・**Grok**・**Cursor**・**VS Code**・**Windsurf**・**Cline**・**OpenClaw** から直接、アニメイラスト・オリジナルキャラクター（OC）・スタンプ・部分再描画（インペイント）・4倍アップスケール・AIアニメ動画を生成できます。
 
-[![Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP-6366f1)](https://modelcontextprotocol.io)
-[![Tools](https://img.shields.io/badge/MCP%20Tools-22%20Annotated-10b981)](#5-全22ツールリファレンス)
+[![Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP%20%2B%20SSE-6366f1)](https://modelcontextprotocol.io)
+[![Tools](https://img.shields.io/badge/MCP%20Tools-23%20Annotated-10b981)](#5-全23ツールリファレンス)
+[![Prompts](https://img.shields.io/badge/MCP%20Prompts-5%20Built--in-8b5cf6)](#4-使い方ワークフローと組み込みプロンプト)
 [![Models](https://img.shields.io/badge/Live%20Models-17%20Image%20%26%20Video-f59e0b)](#1-主な機能と対応モデル一覧)
+[![Free Credits](https://img.shields.io/badge/Free%20Credits-200%20Welcome%20%2B%20100%2Fday-ec4899)](#2-認証方式と-api-キーの取得方法)
 [![Auth](https://img.shields.io/badge/Auth-OAuth%202.1%20%7C%20API%20Key-0ea5e9)](#2-認証方式と-api-キーの取得方法)
 [![License](https://img.shields.io/badge/License-MIT-64748b)](../LICENSE)
+
+[![Install in Cursor](https://img.shields.io/badge/Cursor-Install%20MCP-000000?logo=cursor)](https://cursor.com/en/install-mcp?name=kusart&config=eyJ1cmwiOiJodHRwczovL2FwaS5rdXNhLnBpY3MvYXBpL2dvL21jcCJ9) [![Install in VS Code](https://img.shields.io/badge/VS%20Code-Install%20MCP-0098FF?logo=visualstudiocode)](https://insiders.vscode.dev/redirect/mcp/install?name=kusart&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapi.kusa.pics%2Fapi%2Fgo%2Fmcp%22%7D) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.kusart%2Fanime-6366f1)](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.kusart) [![Glama](https://img.shields.io/badge/Glama-Listed-14b8a6)](https://glama.ai/mcp/servers/kazama-inc/kusart-mcp-server)
 
 [English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · **日本語** · [한국어](README.ko.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md)
 
@@ -18,17 +22,19 @@
 
 ---
 
-> **リモート MCP エンドポイント（Streamable HTTP）：** `https://api.kusa.pics/api/go/mcp`
+> **リモート MCP エンドポイント（Streamable HTTP + SSE）：** `https://api.kusa.pics/api/go/mcp`
 >
-> ブラウザでワンクリック切り替えタブと最新料金表を見るには **[kusart.com/ja/mcp](https://kusart.com/ja/mcp)**（[English](https://kusart.com/mcp)）をご覧ください。
+> **無料で開始：** 初回 OAuth 2.1 サインインで **200 ウェルカムクレジット** + **毎日 100 クレジット** を自動付与（クレカ不要・画像生成は 8〜10 クレジットから）。
+>
+> **8言語インタラクティブ設定ガイド：** **[kusart.com/ja/mcp](https://kusart.com/ja/mcp)** · [English](https://kusart.com/mcp) · [繁體中文](https://kusart.com/zh-TW/mcp) · [한국어](https://kusart.com/ko/mcp)
 
 ## 目次
 
 1. [主な機能と対応モデル一覧](#1-主な機能と対応モデル一覧)
 2. [認証方式と API キーの取得方法](#2-認証方式と-api-キーの取得方法)
 3. [AI モデル・クライアント別クイック接続（クリックで展開）](#3-ai-モデルクライアント別クイック接続クリックで展開)
-4. [使い方：ワークフローとプロンプト例](#4-使い方ワークフローとプロンプト例)
-5. [全22ツールリファレンス](#5-全22ツールリファレンス)
+4. [使い方：ワークフローと組み込みプロンプト](#4-使い方ワークフローと組み込みプロンプト)
+5. [全23ツールリファレンス](#5-全23ツールリファレンス)
 6. [ディスカバリーエンドポイントと関連リンク](#6-ディスカバリーエンドポイントと関連リンク)
 7. [セキュリティ・上限設定・よくある質問](#7-セキュリティ上限設定よくある質問)
 
@@ -355,15 +361,19 @@ claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp \
 
 ---
 
-## 4. 使い方：ワークフローとプロンプト例
+## 4. 使い方：ワークフローと組み込みプロンプト
+
+### 5つの組み込みスラッシュプロンプト（`prompts/list`）
+
+Claude / Cursor / Codex などプロンプト対応クライアントから、5つの定番ワークフロー（`anime_character_sheet`、`chibi_sticker_pack`、`outfit_swap`、`illust_to_video`、`character_poster`）をワンクリックで起動できます。すべて事前見積もり（`prepare_task`）と確認後に実行されます。
 
 ```text
-自然言語でリクエスト
-  └─▶ pick_style / pick_lora / pick_template   （無料・視覚的に選択）
-        └─▶ prepare_task                       （無料・パラメータ補完＆正確な見積もり）
+自然言語でリクエスト（または組み込みプロンプトを選択）
+  └─▶ list_my_characters / pick_style / create_upload_link （無料・OC選択・画風・直接アップロード）
+        └─▶ prepare_task                                   （無料・パラメータ補完＆正確な見積もり）
               └─▶ 見積もりを承認
-                    └─▶ create_task            （クレジット消費・画像は約25秒で返却）
-                          └─▶ get_task         （高解像度URL取得・次のアクション提案）
+                    └─▶ create_task                        （クレジット消費・SSE 進捗配信）
+                          └─▶ get_task(wait_seconds=30..60)（サーバー待機 + SSE 進捗 → 高解像度 URL）
 ```
 
 ### すぐに試せるプロンプト例
@@ -376,9 +386,9 @@ claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp \
 
 ---
 
-## 5. 全22ツールリファレンス
+## 5. 全23ツールリファレンス
 
-すべてのツールに MCP 標準 `annotations`（`readOnlyHint` / `destructiveHint` / `idempotentHint` / `openWorldHint`）を完備しています。
+全23ツール（[`tools.json`](https://api.kusa.pics/api/go/mcp/tools.json)）に MCP 標準 `annotations`（`readOnlyHint` / `destructiveHint` / `idempotentHint` / `openWorldHint`）を完備しています。
 
 ### 5.1 探索・見積もり・残高（読み取り専用・無料）
 
@@ -399,6 +409,7 @@ claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp \
 | `pick_template` | `kusa-video` / `kusa-motion` / `kusa-flash` / `image-pro` 用テンプレート選択 | OAuth / API Key・無料 |
 | `pick_dance_template` | 動画プレビュー付き `kusa-dance` テンプレート選択 | OAuth / API Key・無料 |
 | `pick_my_image` | 自分の最近の Kusart 作品から参照・編集・拡大用画像を選択 | **OAuth 専用**・無料 |
+| `list_my_characters` | 保存済み Kusart キャラクター/OC の外見タグと参照画像 URL を取得 | **OAuth 専用**・無料 |
 | `pick_inpaint_area` | 部分再描画箇所を塗るインタラクティブブラシキャンバス | OAuth / API Key・無料 |
 | `enhance_prompt` | 短いアイデアを詳細な Danbooru タグ形式プロンプトに拡張 | OAuth（無料）/ API Key（1クレジット） |
 
@@ -408,14 +419,16 @@ claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp \
 | --- | --- | --- |
 | `create_task` | 確認済みパラメータで画像・編集・スタンプ・拡大・動画タスクを作成 | OAuth / API Key・有料 |
 | `compare_models` | 同一プロンプトを2〜4モデルの最安設定で並列比較（事前見積もり必須） | OAuth / API Key・有料 |
-| `upload_image` | ローカル画像（JPG/PNG/WebP/GIF、最大10MB）を公開URL化 | OAuth / API Key・無料 |
-| `upload_media` | ローカル参照動画（MP4/MOV）・音声（最大10MB）を公開URL化 | OAuth / API Key・無料 |
+| `create_upload_link` | **ローカル/大容量ファイル推奨：** 15分限りの直接 HTTP アップロード URL を発行（画像 ≤10 MB・音声 ≤20 MB・動画 ≤50 MB、Base64 不要） | OAuth / API Key・無料 |
+| `check_upload` | `create_upload_link` のアップロード状態を確認し公開 HTTPS URL を取得（`wait_seconds` 対応） | OAuth / API Key・読み取り専用・無料 |
+| `upload_image` | 小容量ローカル画像用 Base64 / Data URI アップロード（JPG/PNG/WebP/GIF、最大10MB） | OAuth / API Key・無料 |
+| `upload_media` | 小容量ローカル参照動画（MP4/MOV）・音声用 Base64 アップロード（最大10MB） | OAuth / API Key・無料 |
 
 ### 5.4 タスク管理
 
 | ツール名 | 内容 | アノテーション |
 | --- | --- | --- |
-| `get_task` | 進捗確認、高解像度 URL 取得、次のステップ提案 | 読み取り専用・無料 |
+| `get_task` | 進捗確認、高解像度 URL 取得、次のステップ提案（`wait_seconds` 対応：SSE 最大60秒 / JSON 最大45秒） | 読み取り専用・無料 |
 | `cancel_task` | 待機中または実行中のタスクをキャンセル | 破壊的・冪等 |
 
 ### 5.5 透かし・公開・コピー保護の設定
@@ -425,9 +438,7 @@ claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp \
 | ツール名 | 説明 | 認証・費用 |
 | --- | --- | --- |
 | `get_my_settings` | これから作る作品に Kusart の透かしが入るか、公開されるか、コピー保護がかかるかと、アカウントで変更できる項目を確認（会員またはクレジットパック残高で透かし解除・非公開可） | OAuth / API キー・読み取り専用・無料 |
-| `set_watermark` | これから作る作品に透かしを入れるかを保存（会員またはクレジットパック残高のあるアカウントは透かしをオフに可能） | OAuth / API キー・無料 |
-| `set_visibility` | これから作る作品を公開か非公開かで保存（会員またはクレジットパック残高のあるアカウントは非公開に可能） | OAuth / API キー・無料 |
-| `set_copy_protection` | これから作る作品にコピー保護をかけるかを保存（全アカウント利用可、会員・クレジットパック不要。API キー接続時はリクエスト指定のみ適用） | OAuth / API キー・無料 |
+| `update_my_settings` | `watermark`・`public`・`copy_protection` の既定設定を一括保存（旧ツール名 `set_watermark`・`set_visibility`・`set_copy_protection` も後方互換サポート） | OAuth / API キー・無料 |
 
 ---
 
@@ -451,7 +462,7 @@ claude mcp add --transport http kusart https://api.kusa.pics/api/go/mcp \
 
 - **AI が意図せずクレジットを大量消費しませんか？** `prepare_task` と `compare_models`（初回）は必ず実行前に見積もりを返します。OAuth 2.1 では1回・1日の消費上限を設定でき、[kusart.com/account/connected-apps](https://kusart.com/account/connected-apps) からいつでも変更・解除可能です。
 - **OAuth 2.1 の権限範囲は？** `tasks:create`、`tasks:read`、`billing:read` の最小3スコープのみです。パスワード変更や他の認可設定にはアクセスできません。
-- **ファイルアップロード上限は？** `upload_image` / `upload_media` は最大 **10 MB**（base64）です。それ以上のファイルは公開 HTTPS URL を直接渡してください。
+- **ファイルアップロード上限は？** ローカルファイルは **`create_upload_link` + `check_upload`** を推奨（画像 ≤10 MB・音声 ≤20 MB・動画 ≤50 MB、Base64 によるトークン消費なし）。公開 HTTPS URL はそのまま渡せます。`upload_image` / `upload_media`（Base64 最大 10 MB）もフォールバックとして利用可能です。
 - **お問い合わせ：** [kusart.com/api-for-business](https://kusart.com/api-for-business) · `support@kusart.com` · [利用規約](https://kusart.com/terms) · [プライバシーポリシー](https://kusart.com/privacy)
 - **作品に透かしは入りますか？公開されますか？**
   MCP で作った作品には既定で Kusart の透かしが入り、OAuth でサインインした場合は既定で公開されます（Kusart のコミュニティに表示されることがあります）。どちらも Kusart アカウントの設定に従い、サイトと同じ設定が使われます。会員およびクレジットパック残高のあるアカウントは、`set_watermark` / `set_visibility` または kusart.com のアカウントページで透かしを外したり非公開にしたりできます。コピー保護（`set_copy_protection`）は全アカウントで利用可能です。実際に適用される内容は `get_my_settings` で確認でき、`create_task` の結果にも `applied_settings` が入ります。API キーで接続した場合は、`is_public` と `copy_protection` はリクエストで指定した値のみ適用されます。MCP を通さず REST API を直接呼ぶ場合は、`watermark: true` を送らない限り透かしは入りません。

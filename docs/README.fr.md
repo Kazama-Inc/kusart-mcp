@@ -4,13 +4,17 @@
 
 **Serveur officiel distant Model Context Protocol (MCP) pour [Kusart](https://kusart.com)**
 
-Générez des illustrations anime, personnages originaux (OC), stickers, retouches locales (inpainting), agrandissements 4× et vidéos anime par IA directement depuis **Claude**, **ChatGPT / Codex**, **Gemini**, **DeepSeek**, **Grok**, **Cursor**, **VS Code** et **Windsurf** — sans GPU local ni installation de modèle.
+Générez des illustrations anime, personnages originaux (OC), stickers, retouches locales (inpainting), agrandissements 4× et vidéos anime par IA directement depuis **Claude**, **ChatGPT / Codex**, **Gemini**, **DeepSeek**, **Grok**, **Cursor**, **VS Code**, **Windsurf**, **Cline** et **OpenClaw** — sans GPU local ni installation de modèle.
 
-[![Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP-6366f1)](https://modelcontextprotocol.io)
-[![Tools](https://img.shields.io/badge/MCP%20Tools-22%20Annotated-10b981)](#5-référence-complète-des-22-outils)
+[![Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP%20%2B%20SSE-6366f1)](https://modelcontextprotocol.io)
+[![Tools](https://img.shields.io/badge/MCP%20Tools-23%20Annotated-10b981)](#5-référence-complète-des-23-outils)
+[![Prompts](https://img.shields.io/badge/MCP%20Prompts-5%20Built--in-8b5cf6)](#4-mode-demploi--workflow-et-exemples-de-prompts)
 [![Models](https://img.shields.io/badge/Live%20Models-17%20Image%20%26%20Video-f59e0b)](#1-capacités-principales-et-catalogue-des-modèles)
+[![Free Credits](https://img.shields.io/badge/Free%20Credits-200%20Welcome%20%2B%20100%2Fday-ec4899)](#2-authentification-et-obtention-dune-clé-api)
 [![Auth](https://img.shields.io/badge/Auth-OAuth%202.1%20%7C%20API%20Key-0ea5e9)](#2-authentification-et-obtention-dune-clé-api)
 [![License](https://img.shields.io/badge/License-MIT-64748b)](../LICENSE)
+
+[![Install in Cursor](https://img.shields.io/badge/Cursor-Install%20MCP-000000?logo=cursor)](https://cursor.com/en/install-mcp?name=kusart&config=eyJ1cmwiOiJodHRwczovL2FwaS5rdXNhLnBpY3MvYXBpL2dvL21jcCJ9) [![Install in VS Code](https://img.shields.io/badge/VS%20Code-Install%20MCP-0098FF?logo=visualstudiocode)](https://insiders.vscode.dev/redirect/mcp/install?name=kusart&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapi.kusa.pics%2Fapi%2Fgo%2Fmcp%22%7D) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.kusart%2Fanime-6366f1)](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.kusart) [![Glama](https://img.shields.io/badge/Glama-Listed-14b8a6)](https://glama.ai/mcp/servers/kazama-inc/kusart-mcp-server)
 
 [English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Français** · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md)
 
@@ -18,9 +22,11 @@ Générez des illustrations anime, personnages originaux (OC), stickers, retouch
 
 ---
 
-> **Endpoint MCP distant (Streamable HTTP) :** `https://api.kusa.pics/api/go/mcp`
+> **Endpoint MCP distant (Streamable HTTP + SSE) :** `https://api.kusa.pics/api/go/mcp`
 >
-> Vous préférez des onglets interactifs et les tarifs en direct ? Rendez-vous sur **[kusart.com/mcp](https://kusart.com/mcp)** ([日本語](https://kusart.com/ja/mcp)).
+> **Démarrer gratuitement :** la première connexion OAuth 2.1 offre automatiquement **200 crédits de bienvenue** + **100 crédits quotidiens** (sans carte bancaire).
+>
+> **Configuration interactive (8 langues) :** **[kusart.com/fr/mcp](https://kusart.com/fr/mcp)** · [English](https://kusart.com/mcp) · [日本語](https://kusart.com/ja/mcp)
 
 ## Sommaire
 
@@ -28,7 +34,7 @@ Générez des illustrations anime, personnages originaux (OC), stickers, retouch
 2. [Authentification et obtention d'une clé API](#2-authentification-et-obtention-dune-clé-api)
 3. [Connexion rapide par modèle IA et client](#3-connexion-rapide-par-modèle-ia-et-client)
 4. [Mode d'emploi : workflow et exemples de prompts](#4-mode-demploi--workflow-et-exemples-de-prompts)
-5. [Référence complète des 22 outils](#5-référence-complète-des-22-outils)
+5. [Référence complète des 23 outils](#5-référence-complète-des-23-outils)
 6. [Endpoints de découverte et écosystème](#6-endpoints-de-découverte-et-écosystème)
 7. [Sécurité, plafonds de dépenses et FAQ](#7-sécurité-plafonds-de-dépenses-et-faq)
 
@@ -327,17 +333,17 @@ Demande en langage naturel
 
 ---
 
-## 5. Référence complète des 22 outils
+## 5. Référence complète des 23 outils
 
-Tous les outils déclarent les 4 annotations MCP standard (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`).
+Les 23 outils en ligne ([`tools.json`](https://api.kusa.pics/api/go/mcp/tools.json)) déclarent les 4 annotations MCP standard (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) ainsi que 5 prompts slash intégrés (`anime_character_sheet`, `chibi_sticker_pack`, `outfit_swap`, `illust_to_video`, `character_poster`).
 
 | Module | Outils | Accès et tarif |
 | --- | --- | --- |
 | **Découverte, devis et solde** | `list_models`, `get_model`, `list_styles`, `prepare_task`, `get_balance` | Lecture seule · Gratuit (OAuth / API Key) |
-| **Sélecteurs visuels et prompt** | `pick_style`, `pick_lora`, `pick_template`, `pick_dance_template`, `pick_my_image` (**OAuth seul**), `pick_inpaint_area`, `enhance_prompt` | Gratuit (`enhance_prompt` : gratuit OAuth / 1 crédit API Key) |
-| **Génération et médias** | `create_task`, `compare_models`, `upload_image`, `upload_media` | Générations facturées après devis ; uploads gratuits ≤ 10 Mo |
-| **Contrôle des tâches** | `get_task` (lecture seule), `cancel_task` (destructif / idempotent) | Suivi des résultats et annulation |
-| **Filigrane, visibilité et protection** | `get_my_settings` (lecture seule), `set_watermark`, `set_visibility`, `set_copy_protection` | Gratuit (OAuth / clé API) ; les membres ou comptes avec solde de pack de crédits peuvent retirer le filigrane ou créer en privé ; `set_copy_protection` ouvert à tous les comptes |
+| **Sélecteurs visuels, OC et prompts** | `pick_style`, `pick_lora`, `pick_template`, `pick_dance_template`, `pick_my_image` (**OAuth seul**), `list_my_characters` (**OAuth seul**), `pick_inpaint_area`, `enhance_prompt` | Gratuit (`enhance_prompt` : gratuit OAuth / 1 crédit API Key) |
+| **Génération et médias** | `create_task`, `compare_models`, `create_upload_link`, `check_upload`, `upload_image`, `upload_media` | Générations facturées après devis ; upload direct gratuit (image ≤10 Mo, audio ≤20 Mo, vidéo ≤50 Mo) |
+| **Contrôle des tâches** | `get_task` (lecture seule, `wait_seconds` jusqu'à 60 s SSE / 45 s JSON), `cancel_task` (destructif / idempotent) | Suivi SSE temps réel et annulation |
+| **Filigrane, visibilité et protection** | `get_my_settings` (lecture seule), `update_my_settings` (anciens noms `set_watermark` / `set_visibility` / `set_copy_protection` toujours pris en charge) | Gratuit (OAuth / clé API) ; membres ou comptes avec pack de crédits peuvent retirer le filigrane ou créer en privé |
 
 ---
 
@@ -357,7 +363,7 @@ Tous les outils déclarent les 4 annotations MCP standard (`readOnlyHint`, `dest
 
 - **Protection des crédits :** `prepare_task` et `compare_models` affichent toujours un devis avant facturation. OAuth 2.1 permet de fixer des plafonds par tâche et par jour révocables à tout moment.
 - **Scopes OAuth 2.1 :** uniquement `tasks:create`, `tasks:read`, `billing:read`.
-- **Limite d'upload :** 10 Mo en base64 (`upload_image` / `upload_media`), ou toute URL HTTPS publique pour les fichiers plus lourds.
+- **Limite d'upload :** privilégiez **`create_upload_link` + `check_upload`** (upload HTTP direct sans base64 : image ≤10 Mo, audio ≤20 Mo, vidéo ≤50 Mo) ; `upload_image` / `upload_media` (≤10 Mo en base64) restent disponibles en solution de repli.
 - **Support :** `support@kusart.com` · [CGU](https://kusart.com/terms) · [Confidentialité](https://kusart.com/privacy)
 - **Filigrane et visibilité :** les résultats créés via MCP reçoivent par défaut le filigrane Kusart et, avec OAuth, sont aussi publics par défaut (ils peuvent apparaître dans la communauté Kusart). Les deux suivent les réglages du compte, les mêmes que sur le site ; les membres ainsi que les comptes disposant d'un solde de pack de crédits peuvent retirer le filigrane ou garder leurs résultats privés (`set_watermark` / `set_visibility`), tandis que `set_copy_protection` est disponible pour tous les comptes ; `get_my_settings` indique ce qui s'appliquera. Avec une clé API, `is_public` et `copy_protection` suivent uniquement la requête ; les appels directs à l'API REST (hors MCP) n'ont un filigrane qu'avec `watermark: true`.
 
