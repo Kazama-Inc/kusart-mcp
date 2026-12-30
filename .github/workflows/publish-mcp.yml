@@ -37,7 +37,6 @@ jobs:
 
   deprecate-legacy:
     if: github.event_name == 'workflow_dispatch' && inputs.deprecate_legacy
-    needs: publish
     runs-on: ubuntu-latest
     permissions:
       id-token: write
@@ -50,7 +49,7 @@ jobs:
       - name: Deprecate io.github.Kazama-Inc/kusart
         run: |
           ./mcp-publisher login github-oidc
-          ./mcp-publisher status --status deprecated --all-versions \
+          echo y | ./mcp-publisher status --status deprecated --all-versions \
             --message "Moved to com.kusart/anime" io.github.Kazama-Inc/kusart
 
     
