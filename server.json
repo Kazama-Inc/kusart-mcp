@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.kusart/anime",
   "title": "Kusart: AI Anime Image, OC & Video",
-  "description": "Anime image, original character (OC) & anime video generation for AI agents. Free daily credits.",
-  "version": "1.2.0",
+  "description": "Anime image, OC, stickers & video MCP: 23 tools, 5 prompts, SSE progress & free daily credits.",
+  "version": "1.3.0",
   "websiteUrl": "https://kusart.com/mcp",
   "repository": {
     "url": "https://github.com/Kazama-Inc/kusart-mcp",

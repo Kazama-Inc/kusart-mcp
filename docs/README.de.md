@@ -4,13 +4,17 @@
 
 **Offizieller Remote Model Context Protocol (MCP) Server für [Kusart](https://kusart.com)**
 
-Erstelle Anime-Illustrationen, Original Characters (OCs), Sticker, lokales Inpainting, 4×-Upscaling und KI-Anime-Videos direkt in **Claude**, **ChatGPT / Codex**, **Gemini**, **DeepSeek**, **Grok**, **Cursor**, **VS Code** und **Windsurf** — ohne lokale GPU oder Modellinstallation.
+Erstelle Anime-Illustrationen, Original Characters (OCs), Sticker, lokales Inpainting, 4×-Upscaling und KI-Anime-Videos direkt in **Claude**, **ChatGPT / Codex**, **Gemini**, **DeepSeek**, **Grok**, **Cursor**, **VS Code**, **Windsurf**, **Cline** und **OpenClaw** — ohne lokale GPU oder Modellinstallation.
 
-[![Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP-6366f1)](https://modelcontextprotocol.io)
-[![Tools](https://img.shields.io/badge/MCP%20Tools-22%20Annotated-10b981)](#5-vollständige-tool-referenz-22-tools)
+[![Protocol](https://img.shields.io/badge/MCP-Streamable%20HTTP%20%2B%20SSE-6366f1)](https://modelcontextprotocol.io)
+[![Tools](https://img.shields.io/badge/MCP%20Tools-23%20Annotated-10b981)](#5-vollständige-tool-referenz-23-tools)
+[![Prompts](https://img.shields.io/badge/MCP%20Prompts-5%20Built--in-8b5cf6)](#4-anwendung-workflow-und-prompt-beispiele)
 [![Models](https://img.shields.io/badge/Live%20Models-17%20Image%20%26%20Video-f59e0b)](#1-kernfunktionen-und-modellmatrix)
+[![Free Credits](https://img.shields.io/badge/Free%20Credits-200%20Welcome%20%2B%20100%2Fday-ec4899)](#2-authentifizierung-und-api-key-erstellen)
 [![Auth](https://img.shields.io/badge/Auth-OAuth%202.1%20%7C%20API%20Key-0ea5e9)](#2-authentifizierung-und-api-key-erstellen)
 [![License](https://img.shields.io/badge/License-MIT-64748b)](../LICENSE)
+
+[![Install in Cursor](https://img.shields.io/badge/Cursor-Install%20MCP-000000?logo=cursor)](https://cursor.com/en/install-mcp?name=kusart&config=eyJ1cmwiOiJodHRwczovL2FwaS5rdXNhLnBpY3MvYXBpL2dvL21jcCJ9) [![Install in VS Code](https://img.shields.io/badge/VS%20Code-Install%20MCP-0098FF?logo=visualstudiocode)](https://insiders.vscode.dev/redirect/mcp/install?name=kusart&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapi.kusa.pics%2Fapi%2Fgo%2Fmcp%22%7D) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.kusart%2Fanime-6366f1)](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.kusart) [![Glama](https://img.shields.io/badge/Glama-Listed-14b8a6)](https://glama.ai/mcp/servers/kazama-inc/kusart-mcp-server)
 
 [English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt.md) · **Deutsch**
 
@@ -18,9 +22,11 @@ Erstelle Anime-Illustrationen, Original Characters (OCs), Sticker, lokales Inpai
 
 ---
 
-> **Remote-MCP-Endpunkt (Streamable HTTP):** `https://api.kusa.pics/api/go/mcp`
+> **Remote-MCP-Endpunkt (Streamable HTTP + SSE):** `https://api.kusa.pics/api/go/mcp`
 >
-> Für interaktive Ein-Klick-Tabs und Live-Preise besuche **[kusart.com/mcp](https://kusart.com/mcp)** ([日本語](https://kusart.com/ja/mcp)).
+> **Kostenlos starten:** Erste OAuth-2.1-Anmeldung gewährt automatisch **200 Willkommens-Credits** + **100 tägliche Credits** (keine Kreditkarte nötig).
+>
+> **Interaktive Einrichtung (8 Sprachen):** **[kusart.com/de/mcp](https://kusart.com/de/mcp)** · [English](https://kusart.com/mcp) · [日本語](https://kusart.com/ja/mcp)
 
 ## Inhaltsverzeichnis
 
@@ -28,7 +34,7 @@ Erstelle Anime-Illustrationen, Original Characters (OCs), Sticker, lokales Inpai
 2. [Authentifizierung und API-Key erstellen](#2-authentifizierung-und-api-key-erstellen)
 3. [Schnellverbindung nach KI-Modell und Client](#3-schnellverbindung-nach-ki-modell-und-client)
 4. [Anwendung: Workflow und Prompt-Beispiele](#4-anwendung-workflow-und-prompt-beispiele)
-5. [Vollständige Tool-Referenz (22 Tools)](#5-vollständige-tool-referenz-22-tools)
+5. [Vollständige Tool-Referenz (23 Tools)](#5-vollständige-tool-referenz-23-tools)
 6. [Discovery-Endpunkte und Ökosystem](#6-discovery-endpunkte-und-ökosystem)
 7. [Sicherheit, Ausgabenlimits und FAQ](#7-sicherheit-ausgabenlimits-und-faq)
 
@@ -326,17 +332,17 @@ Anfrage in natürlicher Sprache
 
 ---
 
-## 5. Vollständige Tool-Referenz (22 Tools)
+## 5. Vollständige Tool-Referenz (23 Tools)
 
-Alle 22 Tools deklarieren die 4 Standard-MCP-Annotationen (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`).
+Alle 23 Live-Tools ([`tools.json`](https://api.kusa.pics/api/go/mcp/tools.json)) deklarieren die 4 Standard-MCP-Annotationen (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) sowie 5 integrierte Slash-Prompts (`anime_character_sheet`, `chibi_sticker_pack`, `outfit_swap`, `illust_to_video`, `character_poster`).
 
 | Modul | Tools | Zugang & Kosten |
 | --- | --- | --- |
 | **Discovery, Kalkulation & Guthaben** | `list_models`, `get_model`, `list_styles`, `prepare_task`, `get_balance` | Nur Lesen · Kostenlos (OAuth / API-Key) |
-| **Visuelle Picker & Prompts** | `pick_style`, `pick_lora`, `pick_template`, `pick_dance_template`, `pick_my_image` (**nur OAuth**), `pick_inpaint_area`, `enhance_prompt` | Kostenlos (`enhance_prompt`: gratis OAuth / 1 Credit API-Key) |
-| **Generierung & Medien-Upload** | `create_task`, `compare_models`, `upload_image`, `upload_media` | Kostenpflichtig nach Kalkulation; Uploads gratis ≤ 10 MB |
-| **Task-Steuerung** | `get_task` (nur Lesen), `cancel_task` (destruktiv / idempotent) | Fortschritt abfragen & abbrechen |
-| **Wasserzeichen, Sichtbarkeit & Kopierschutz** | `get_my_settings` (nur Lesen), `set_watermark`, `set_visibility`, `set_copy_protection` | Kostenlos (OAuth / API-Key); Mitglieder oder Konten mit Credit-Paket-Guthaben können Wasserzeichen abschalten oder privat erstellen; `set_copy_protection` für alle Konten |
+| **Visuelle Picker, OC-Bibliothek & Prompts** | `pick_style`, `pick_lora`, `pick_template`, `pick_dance_template`, `pick_my_image` (**nur OAuth**), `list_my_characters` (**nur OAuth**), `pick_inpaint_area`, `enhance_prompt` | Kostenlos (`enhance_prompt`: gratis OAuth / 1 Credit API-Key) |
+| **Generierung & Medien-Upload** | `create_task`, `compare_models`, `create_upload_link`, `check_upload`, `upload_image`, `upload_media` | Kostenpflichtig nach Kalkulation; Direkt-Upload gratis (Bild ≤10 MB, Audio ≤20 MB, Video ≤50 MB) |
+| **Task-Steuerung** | `get_task` (nur Lesen, `wait_seconds` bis 60 s SSE / 45 s JSON), `cancel_task` (destruktiv / idempotent) | SSE-Live-Fortschritt & Abbruch |
+| **Wasserzeichen, Sichtbarkeit & Kopierschutz** | `get_my_settings` (nur Lesen), `update_my_settings` (Legacy-Aliase `set_watermark` / `set_visibility` / `set_copy_protection` weiter unterstützt) | Kostenlos (OAuth / API-Key); Mitglieder oder Credit-Paket-Konten können Wasserzeichen abschalten oder privat erstellen |
 
 ---
 
@@ -356,7 +362,7 @@ Alle 22 Tools deklarieren die 4 Standard-MCP-Annotationen (`readOnlyHint`, `dest
 
 - **Schutz vor unerwarteten Kosten:** `prepare_task` und `compare_models` nennen vor jeder Abbuchung den exakten Preis. Mit OAuth 2.1 lassen sich feste Pro-Task- und Tageslimits setzen und jederzeit widerrufen.
 - **OAuth-2.1-Berechtigungen:** nur `tasks:create`, `tasks:read` und `billing:read`.
-- **Upload-Limit:** 10 MB per Base64 (`upload_image` / `upload_media`); für größere Dateien einfach eine öffentliche HTTPS-URL übergeben.
+- **Upload-Limit:** Empfohlen über **`create_upload_link` + `check_upload`** (Direkt-Upload ohne Base64: Bild ≤10 MB, Audio ≤20 MB, Video ≤50 MB); `upload_image` / `upload_media` (≤10 MB Base64) bleiben als Fallback verfügbar.
 - **Support:** `support@kusart.com` · [AGB](https://kusart.com/terms) · [Datenschutz](https://kusart.com/privacy)
 - **Wasserzeichen und Sichtbarkeit:** Über MCP erstellte Ergebnisse bekommen standardmäßig das Kusart-Wasserzeichen und sind mit OAuth standardmäßig öffentlich (sie können in der Kusart-Community erscheinen). Beides folgt den Kontoeinstellungen, denselben wie auf der Website; Mitglieder sowie Konten mit Credit-Paket-Guthaben können das Wasserzeichen abschalten oder Ergebnisse privat halten (`set_watermark` / `set_visibility`); `set_copy_protection` steht allen Konten offen, `get_my_settings` zeigt, was gilt. Mit API-Key folgen `is_public` und `copy_protection` nur dem jeweiligen Request; direkte REST-API-Aufrufe (ohne MCP) bekommen nur mit `watermark: true` ein Wasserzeichen.
 
