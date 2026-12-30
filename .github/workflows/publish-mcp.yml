@@ -50,7 +50,7 @@ jobs:
       - name: Deprecate io.github.Kazama-Inc/kusart
         run: |
           ./mcp-publisher login github-oidc
-          ./mcp-publisher status --status deprecated --all-versions \
+          echo y | ./mcp-publisher status --status deprecated --all-versions \
             --message "Moved to com.kusart/anime" io.github.Kazama-Inc/kusart
 
     
